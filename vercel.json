@@ -1,0 +1,29 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": "/pages/api.html"
+    },
+    {
+      "source": "/taxonomy",
+      "destination": "/pages/taxonomy.html"
+    },
+    {
+      "source": "/errors",
+      "destination": "/pages/errors.html"
+    }
+  ]
+}

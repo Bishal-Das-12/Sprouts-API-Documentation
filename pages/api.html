@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprouts API Documentation</title>
+  <link rel="icon" type="image/png" href="https://sprouts.ai/_next/static/media/logo-icon.51debca5.png">
+  <style>
+    :root {
+      --brand: #10C94E;
+      --brand-dark: #0A9E3D;
+      --brand-ink: #062E17;
+      --ink: #0E1726;
+      --muted: #5B6675;
+      --line: #E4E8EE;
+      --line-soft: #EEF1F5;
+      --bg: #FFFFFF;
+      --bg-soft: #F6F8FA;
+      --code-bg: #0E1726;
+      --code-line: #1E2A3C;
+      --post: #2F6BFF;
+      --s2xx: #0A9E3D;
+      --s2xx-bg: #E7FBEE;
+      --s4xx: #C0264B;
+      --s4xx-bg: #FDEBEF;
+      --s5xx: #B26C08;
+      --s5xx-bg: #FFF3E2;
+      --nav-h: 60px;
+      --maxw: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      scroll-padding-top: var(--nav-h);
+    }
+
+    code,
+    pre,
+    .mono {
+      font-family: "SFMono-Regular", "JetBrains Mono", "Consolas", "Menlo", monospace;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    /* ---------- STICKY NAV ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(8px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    .nav .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .nav .brand img {
+      height: 26px;
+    }
+
+    .nav .brand .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+    }
+
+    .nav .links {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav .links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .nav .links a:hover {
+      color: var(--brand-dark);
+      background: var(--s2xx-bg);
+    }
+
+    .nav .burger {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .nav .burger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      margin: 3px 0;
+      border-radius: 2px;
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    section {
+      padding: clamp(36px, 6vw, 64px) 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    section:first-of-type {
+      border-top: none;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background:
+        radial-gradient(1200px 400px at 80% -10%, rgba(16, 201, 78, 0.10), transparent 60%),
+        linear-gradient(180deg, #FBFEFC 0%, #FFFFFF 70%);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(40px, 7vw, 88px) clamp(16px, 4vw, 40px) clamp(48px, 7vw, 80px);
+    }
+
+    .hero .cover-top {
+      max-width: var(--maxw);
+      margin: 0 auto 40px;
+    }
+
+    .hero .cover-logo {
+      height: 34px;
+    }
+
+    .hero .cover-mid {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .cover-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brand-dark);
+      background: var(--s2xx-bg);
+      border: 1px solid #BBEECB;
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: clamp(30px, 6vw, 54px);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+    .cover-title .accent {
+      color: var(--brand-dark);
+    }
+
+    .cover-sub {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--muted);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .cover-cards {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cover-card {
+      flex: 1 1 280px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(16, 23, 38, 0.04);
+    }
+
+    .cover-card .cc-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--brand-dark);
+    }
+
+    .cover-card .cc-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 8px 0 5px;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+    }
+
+    .cover-card .cc-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .cover-foot {
+      max-width: var(--maxw);
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .cover-foot b {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cover-foot .r {
+      text-align: right;
+    }
+
+    /* ---------- HEADINGS ---------- */
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brand-dark);
+      background: var(--s2xx-bg);
+      border: 1px solid #C7EED3;
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1.api-title {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+    }
+
+    .api-lead {
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      color: var(--muted);
+      max-width: 74ch;
+      margin: 0 0 22px;
+    }
+
+    .api-lead code {
+      color: var(--brand-ink);
+    }
+
+    h2 {
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 38px 0 8px;
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    h2 .num {
+      color: var(--brand-dark);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .h2sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      max-width: 78ch;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 26px 0 8px;
+    }
+
+    h3 code {
+      background: var(--s2xx-bg);
+      color: var(--brand-ink);
+      border: 1px solid #C7EED3;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 15px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    /* ---------- ENDPOINT BAR ---------- */
+    .endpoint-bar {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      overflow: hidden;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+
+    .endpoint-bar .method {
+      background: var(--post);
+      color: #fff;
+      font-weight: 800;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      letter-spacing: .05em;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .endpoint-bar .path {
+      flex: 1;
+      padding: 12px 16px;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      color: var(--ink);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .endpoint-bar .path .base {
+      color: var(--muted);
+    }
+
+    .endpoint-bar .path .ep {
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    /* ---------- TABLES ---------- */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 8px;
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 520px;
+    }
+
+    thead th {
+      background: var(--bg-soft);
+      text-align: left;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 11px 14px;
+      border-bottom: 1.5px solid var(--line);
+      border-top: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+    }
+
+    thead th:first-child {
+      border-left: 1px solid var(--line);
+      border-top-left-radius: 9px;
+    }
+
+    thead th:last-child {
+      border-right: 1px solid var(--line);
+      border-top-right-radius: 9px;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+
+    tbody td:first-child {
+      border-left: 1px solid var(--line);
+    }
+
+    tbody td:last-child {
+      border-right: 1px solid var(--line);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child td:first-child {
+      border-bottom-left-radius: 9px;
+    }
+
+    tbody tr:last-child td:last-child {
+      border-bottom-right-radius: 9px;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #FBFCFD;
+    }
+
+    td code,
+    p code,
+    li code,
+    .inline-code {
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      background: #F1F3F6;
+      color: #B02A5B;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 13px;
+    }
+
+    td code.ec {
+      color: #6D28A8;
+      background: #F4EEFB;
+    }
+
+    .col-status {
+      width: 110px;
+      white-space: nowrap;
+    }
+
+    .col-ec {
+      width: 38%;
+    }
+
+    /* status pills */
+    .status {
+      display: inline-block;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13.5px;
+    }
+
+    .status.s2 {
+      background: var(--s2xx-bg);
+      color: var(--s2xx);
+    }
+
+    .status.s4 {
+      background: var(--s4xx-bg);
+      color: var(--s4xx);
+    }
+
+    .status.s5 {
+      background: var(--s5xx-bg);
+      color: var(--s5xx);
+    }
+
+    /* ---------- CODE BLOCKS ---------- */
+    .code-wrap {
+      margin: 14px 0 8px;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--code-line);
+      color: #AEB9CC;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 15px;
+      border-radius: 11px 11px 0 0;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+    }
+
+    .code-head .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .code-head .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .code-head .dots .r {
+      background: #FF5F57;
+    }
+
+    .code-head .dots .y {
+      background: #FEBC2E;
+    }
+
+    .code-head .dots .g {
+      background: #28C840;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: #E7ECF3;
+      padding: 16px 18px;
+      border-radius: 0 0 11px 11px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    pre .c-key {
+      color: #7FE0A0;
+    }
+
+    pre .c-str {
+      color: #FFD79A;
+    }
+
+    pre .c-num {
+      color: #86C7FF;
+    }
+
+    pre .c-punct {
+      color: #9DB0C7;
+    }
+
+    pre .c-cmt {
+      color: #6E7C90;
+      font-style: italic;
+    }
+
+    /* ---------- CALLOUTS ---------- */
+    .note {
+      border-left: 3px solid var(--brand);
+      background: #F1FCF5;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: var(--brand-ink);
+      margin: 16px 0;
+    }
+
+    .note b {
+      color: var(--brand-dark);
+    }
+
+    .warn {
+      border-left: 3px solid #F0A020;
+      background: #FFF8EC;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: #6B4A0E;
+      margin: 16px 0;
+    }
+
+    .warn b {
+      color: #B26C08;
+    }
+
+    ul.clean {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    ul.clean li {
+      margin: 6px 0;
+    }
+
+    /* ---------- LEGEND ---------- */
+    .legend {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin: 16px 0 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .legend .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---------- TOC ---------- */
+    .toc {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 24px;
+      background: var(--bg-soft);
+      margin: 18px 0 0;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc>ol>li {
+      counter-increment: toc;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .toc>ol>li:last-child {
+      border-bottom: none;
+    }
+
+    .toc>ol>li::before {
+      content: counter(toc);
+      color: var(--brand-dark);
+      font-weight: 800;
+      width: 24px;
+      flex: none;
+    }
+
+    .toc .sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: auto;
+      text-align: right;
+      padding-left: 14px;
+    }
+
+    .errblock {
+      margin-bottom: 8px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-foot {
+      border-top: 1px solid var(--line);
+      background: var(--bg-soft);
+    }
+
+    .site-foot .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 26px;
+      padding-bottom: 26px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .site-foot img {
+      height: 22px;
+    }
+
+    .to-top {
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      .nav .links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 8px clamp(16px, 4vw, 40px);
+        margin: 0;
+        display: none;
+        box-shadow: 0 8px 20px rgba(16, 23, 38, 0.08);
+      }
+
+      .nav .links.open {
+        display: flex;
+      }
+
+      .nav .links a {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--line-soft);
+        border-radius: 0;
+      }
+
+      .nav .burger {
+        display: block;
+      }
+
+      .toc>ol>li {
+        flex-wrap: wrap;
+      }
+
+      .toc .sub {
+        margin-left: 34px;
+        text-align: left;
+        padding-left: 0;
+        width: 100%;
+      }
+
+      .cover-foot .r {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        font-size: 15px;
+      }
+
+      .endpoint-bar {
+        font-size: 13px;
+      }
+
+      .cover-card {
+        flex-basis: 100%;
+      }
+
+      .legend {
+        gap: 12px;
+      }
+    }
+
+    @media print {
+
+      .nav,
+      .site-foot .to-top {
+        display: none;
+      }
+    }
+
+    /* copy button on code blocks */
+    .code-head .ch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.08);
+      color: #CBD5E5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 7px;
+      transition: all .15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(16, 201, 78, 0.18);
+      color: #8FEFAE;
+      border-color: rgba(16, 201, 78, 0.4);
+    }
+
+    .copy-btn.copied {
+      background: rgba(16, 201, 78, 0.25);
+      color: #8FEFAE;
+      border-color: rgba(16, 201, 78, 0.5);
+    }
+
+    .copy-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--s2xx-bg);
+      color: var(--brand-dark);
+      border: 1px solid #C7EED3;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    .pill.both {
+      background: #EAF1FF;
+      color: #1E4FD6;
+      border-color: #C6D8FF;
+    }
+
+    .req-yes {
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    .req-no {
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 10px 2px;
+    }
+
+    .meta-grid b {
+      color: var(--ink);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <a class="brand" href="#top"><img
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAACJCAYAAADqp6bxAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuZWRhMmIzZiwgMjAyMS8xMS8xNC0xMjozMDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0wOC0wMVQxODowMzozMCswNTozMCIgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzUxODlmNzctNDY4MS01ZjRlLTgyZmUtOGIyNGI2NjA0YmE3IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NDcyMmExMjUtNjBiMC1kNTRkLWIxYTctMzM0NGI0ZThhZTM0IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjBiZTQ2YjQtNmMzYi03MTQxLWExMjItMTc1ZjUyZGU1NGE3Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGJlNDZiNC02YzNiLTcxNDEtYTEyMi0xNzVmNTJkZTU0YTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMDFUMTg6MDM6MzArMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozNTE4OWY3Ny00NjgxLTVmNGUtODJmZS04YjI0YjY2MDRiYTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4N3ks/AAAn+klEQVR4nO3de5gcZZ3o8W8zkk3ITFLckhBAinBJ1OdARUhY0V0qz9Hj5VHTkYtchMzwuAoCJxPx4Kq7ZrLurkcFMlHPgtd0kIuAmgbRRT3noaN7dEExFXbJjQQqS65ci8zMCWdyxjp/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"
+        alt="Sprouts"><span class="tag">API Docs</span></a>
+    <button class="burger" aria-label="Menu"
+      onclick="document.getElementById('navlinks').classList.toggle('open')"><span></span><span></span><span></span></button>
+    <div class="links" id="navlinks" onclick="this.classList.remove('open')">
+      <a href="/">Home</a>
+      <a href="#overview">Overview</a>
+      <a href="#data">Data API</a>
+      <a href="#account-filters">Account Filters</a>
+      <a href="#contact-filters">Contact Filters</a>
+      <a href="#examples">Examples</a>
+      <a href="#enrich">Enrichment API</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="cover-top"><img class="cover-logo"
+        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAACJCAYAAADqp6bxAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuZWRhMmIzZiwgMjAyMS8xMS8xNC0xMjozMDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0wOC0wMVQxODowMzozMCswNTozMCIgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzUxODlmNzctNDY4MS01ZjRlLTgyZmUtOGIyNGI2NjA0YmE3IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NDcyMmExMjUtNjBiMC1kNTRkLWIxYTctMzM0NGI0ZThhZTM0IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjBiZTQ2YjQtNmMzYi03MTQxLWExMjItMTc1ZjUyZGU1NGE3Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGJlNDZiNC02YzNiLTcxNDEtYTEyMi0xNzVmNTJkZTU0YTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMDFUMTg6MDM6MzArMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozNTE4OWY3Ny00NjgxLTVmNGUtODJmZS04YjI0YjY2MDRiYTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4N3ks/AAAn+klEQVR4nO3de5gcZZ3o8W8zkk3ITFLckhBAinBJ1OdARUhY0V0qz9Hj5VHTkYtchMzwuAoCJxPx4Kq7ZrLurkcFMlHPgtd0kIuAmgbRRT3noaN7dEExFXbJjQQqS65ci8zMCWdyxjp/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"
+        alt="Sprouts"></div>
+    <div class="cover-mid">
+      <span class="cover-eyebrow">API Reference</span>
+      <h1 class="cover-title">Sprouts <span class="accent">Data &amp; Enrichment</span><br>API Documentation</h1>
+      <p class="cover-sub">Search Sprouts' company &amp; people database and reveal verified contact
+        information. Two REST endpoints, one consistent authentication model, and copy-ready
+        <code>cURL</code> + JSON examples throughout.
+      </p>
+      <div class="cover-cards">
+        <div class="cover-card">
+          <div class="cc-tag">API 01</div>
+          <div class="cc-name">Sprouts Data API</div>
+          <div class="cc-desc">Search accounts (companies) and contacts (people) with a flexible, filter-based query.
+          </div>
+        </div>
+        <div class="cover-card">
+          <div class="cc-tag">API 02</div>
+          <div class="cc-name">Contact Enrichment API</div>
+          <div class="cc-desc">Reveal a contact's work email and/or phone number from a LinkedIn profile URL.</div>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <div><b>Base URL</b> &nbsp; https://ml.sprouts.ai/utility/<br><b>Protocol</b> &nbsp; HTTPS &middot; JSON over
+          POST</div>
+        <div class="r"><b>sprouts.ai</b><br>Version 1.0</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="overview">
+    <div class="wrap">
+      <span class="section-tag">Overview</span>
+      <h1 class="api-title">Conventions</h1>
+      <p class="api-lead">Both APIs are JSON-over-HTTPS and use <code>POST</code>, authenticating with request
+        headers. Throughout, replace the placeholders <code>&lt;YOUR_API_SECRET&gt;</code>,
+        <code>&lt;YOUR_LOGIN_EMAIL&gt;</code>, and <code>&lt;YOUR_CUSTOMER_ID&gt;</code> with your own credentials.
+      </p>
+      <div class="toc">
+        <div class="toc-title">In this document</div>
+        <ol>
+          <li>Sprouts Data API — Accounts &amp; Contacts <span class="sub">Search the database</span></li>
+          <li>Account filters <span class="sub">Firmographics, tech, funding &amp; more</span></li>
+          <li>Contact filters <span class="sub">Role, seniority, activity &amp; history</span></li>
+          <li>Response &amp; pagination <span class="sub">Result shape and paging</span></li>
+          <li>Contact Enrichment API <span class="sub">Reveal email &amp; phone</span></li>
+        </ol>
+      </div>
+      <div class="note"><b>Authentication placeholders.</b> No real credentials appear here. Substitute the
+        values issued to your organization wherever you see a <code>&lt;YOUR_…&gt;</code> placeholder, and keep
+        your API secret private.</div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <span class="section-tag">API 01</span>
+      <h1 class="api-title">Sprouts Data API</h1>
+      <p class="api-lead">Search Sprouts' company and people database for <b>accounts</b> (companies) and
+        <b>contacts</b> (people). A single endpoint serves both — switch with the <code>request_type</code> field.
+      </p>
+      <div class="endpoint-bar">
+        <div class="method">POST</div>
+        <div class="path"><span class="base">https://ml.sprouts.ai/utility</span><span class="ep">/sproutsdata</span>
+        </div>
+      </div>
+      <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
+          POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
+
+      <h2><span class="num">1.1</span>Authentication</h2>
+      <p class="h2sub">Every request must include these headers:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">Header</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>X-API-SECRET</code></td>
+              <td>Your API secret.</td>
+            </tr>
+            <tr>
+              <td><code>X-Login-Email</code></td>
+              <td>The login email of the account making the request.</td>
+            </tr>
+            <tr>
+              <td><code>X-Customer-ID</code></td>
+              <td>Your customer ID.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="num">1.2</span>Request body</h2>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;request_type&quot;: &quot;Account&quot;,        // &quot;Account&quot; or &quot;Contact&quot; — required
+  &quot;filters&quot;: { /* flat filter object, see below */ },
+  &quot;page&quot;: 1,                        // 1-indexed page number (default 1)
+  &quot;page_size&quot;: 10,                  // results per page (default 10, max 100)
+  &quot;contacts_per_account&quot;: 5         // Contact search only — max contacts per account
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "request_type": "Account",        // "Account" or "Contact" — required
+  "filters": { /* flat filter object, see below */ },
+  "page": 1,                        // 1-indexed page number (default 1)
+  "page_size": 10,                  // results per page (default 10, max 100)
+  "contacts_per_account": 5         // Contact search only — max contacts per account
+}</pre>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>request_type</code></td>
+              <td>string</td>
+              <td class="req-yes">yes</td>
+              <td>—</td>
+              <td><code>"Account"</code> or <code>"Contact"</code>.</td>
+            </tr>
+            <tr>
+              <td><code>filters</code></td>
+              <td>object</td>
+              <td class="req-no">no</td>
+              <td><code>{}</code></td>
+              <td>Filters to apply (logical AND).</td>
+            </tr>
+            <tr>
+              <td><code>page</code></td>
+              <td>integer</td>
+              <td class="req-no">no</td>
+              <td><code>1</code></td>
+              <td>1-indexed page number.</td>
+            </tr>
+            <tr>
+              <td><code>page_size</code></td>
+              <td>integer</td>
+              <td class="req-no">no</td>
+              <td><code>10</code></td>
+              <td>Results per page (1–100).</td>
+            </tr>
+            <tr>
+              <td><code>show_dummy_domain</code></td>
+              <td>boolean</td>
+              <td class="req-no">no</td>
+              <td><code>true</code></td>
+              <td>Contact only — include contacts without a verified domain.</td>
+            </tr>
+            <tr>
+              <td><code>contacts_per_account</code></td>
+              <td>integer</td>
+              <td class="req-no">no</td>
+              <td>—</td>
+              <td>Contact only — caps contacts per account. Max <code>20</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="num">1.3</span>The <code>filters</code> object</h2>
+      <p class="h2sub">A flat object: each key is a field name, each value the constraint. All filters must match
+        (logical AND); within a list-valued filter, any value may match (logical OR).</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;request_type&quot;: &quot;Account&quot;,
+  &quot;filters&quot;: {
+    &quot;industry&quot;: [&quot;Financial Software&quot;],
+    &quot;employee_count&quot;: { &quot;min&quot;: 50, &quot;max&quot;: 500 }
+  }
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "request_type": "Account",
+  "filters": {
+    "industry": ["Financial Software"],
+    "employee_count": { "min": 50, "max": 500 }
+  }
+}</pre>
+      </div>
+      <div class="note"><b>Value shapes.</b> A bare list <code>[ ... ]</code> matches any value;
+        <code>{"includes": [...], "excludes": [...]}</code> sets explicit include/exclude;
+        <code>{"min": N, "max": N}</code> is a numeric range. Numbers are passed as numbers, dates as
+        <code>YYYY-MM-DD</code> strings.
+      </div>
+    </div>
+  </section>
+
+  <section id="account-filters">
+    <div class="wrap">
+      <span class="section-tag">Section 2</span>
+      <h1 class="api-title">Account filters</h1>
+      <p class="api-lead">Use these when <code>request_type</code> is <code>"Account"</code>. Filters marked
+        <span class="pill both">both</span> also work in a contact search (filtering by the contact's company).
+      </p>
+      <div class="errblock">
+        <h3><code>location</code> — Headquarters location</h3>
+        <p class="h2sub">Filter by the company's HQ location. Each value is <code>"&lt;Name&gt;::&lt;type&gt;"</code>
+          where <code>type</code> is <code>country</code>, <code>state</code>, <code>city</code>, or
+          <code>region</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;location&quot;: [&quot;Canada::country&quot;, &quot;San Francisco::city&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "location": ["Canada::country", "San Francisco::city"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>company</code> — Company name or website</h3>
+        <p class="h2sub">Match specific companies by name or website.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;company&quot;: [&quot;salesforce.com&quot;, &quot;Acme Corp&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "company": ["salesforce.com", "Acme Corp"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>industry</code> — Industry <span class="pill both">both</span></h3>
+        <p class="h2sub">Filter by industry. Use recognized industry names (e.g. <code>"Financial Software"</code>,
+          <code>"Healthcare"</code>, <code>"Retail"</code>).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;industry&quot;: [&quot;Financial Software&quot;, &quot;Financial Services&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "industry": ["Financial Software", "Financial Services"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>company_keyword</code> — Company keyword <span class="pill both">both</span></h3>
+        <p class="h2sub">Free-form descriptors that aren't formal industries (e.g. <code>startup</code>,
+          <code>unicorn</code>, <code>enterprise</code>, <code>women-led</code>).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;company_keyword&quot;: [&quot;startup&quot;, &quot;unicorn&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "company_keyword": ["startup", "unicorn"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>keywords</code> — Words in the company name or description</h3>
+        <p class="h2sub">Match literal words in a company's name and/or description. Pick exactly one scope key —
+          <code>includes</code> (any word), <code>includeAll</code> (all words), or <code>excludes</code>. Optional
+          <code>fields</code> targets <code>["companyName"]</code> or <code>["companyDescription"]</code>; omit to
+          search all fields.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="// Match words in the company name
+{ &quot;keywords&quot;: { &quot;includes&quot;: [&quot;Hospice&quot;, &quot;Palliative Care&quot;], &quot;fields&quot;: [&quot;companyName&quot;] } }
+
+// Match words in the company description
+{ &quot;keywords&quot;: { &quot;includes&quot;: [&quot;logistics&quot;, &quot;supply chain&quot;], &quot;fields&quot;: [&quot;companyDescription&quot;] } }
+
+// Exclude companies whose name contains certain words
+{ &quot;keywords&quot;: { &quot;excludes&quot;: [&quot;Holdings&quot;, &quot;Group&quot;], &quot;fields&quot;: [&quot;companyName&quot;] } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>// Match words in the company name
+{ "keywords": { "includes": ["Hospice", "Palliative Care"], "fields": ["companyName"] } }
+
+// Match words in the company description
+{ "keywords": { "includes": ["logistics", "supply chain"], "fields": ["companyDescription"] } }
+
+// Exclude companies whose name contains certain words
+{ "keywords": { "excludes": ["Holdings", "Group"], "fields": ["companyName"] } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>technology</code> — Technology used <span class="pill both">both</span></h3>
+        <p class="h2sub">Filter by commercially-named products the company uses. Include name variations in the same
+          array.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;technology&quot;: [&quot;Salesforce&quot;, &quot;Shopify&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "technology": ["Salesforce", "Shopify"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>employee_count</code> — Employee count <span class="pill both">both</span></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;employee_count&quot;: { &quot;min&quot;: 50, &quot;max&quot;: 1000 } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "employee_count": { "min": 50, "max": 1000 } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>employee_by_department</code> — Employees by department <span class="pill both">both</span></h3>
+        <p class="h2sub">Headcount for a specific department. Department names are keys; each maps to a
+          <code>min</code>/<code>max</code> range.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;employee_by_department&quot;: { &quot;Accounting&quot;: { &quot;min&quot;: 10, &quot;max&quot;: 50 }, &quot;Sales&quot;: { &quot;min&quot;: 20 } } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "employee_by_department": { "Accounting": { "min": 10, "max": 50 }, "Sales": { "min": 20 } } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>revenue</code> — Annual revenue (USD) <span class="pill both">both</span></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;revenue&quot;: { &quot;min&quot;: 1000000, &quot;max&quot;: 10000000 } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "revenue": { "min": 1000000, "max": 10000000 } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>funding</code> — Funding <span class="pill both">both</span></h3>
+        <p class="h2sub">Filter by funding stage, total funding, and/or last funding date. All sub-fields optional.
+          Valid stages: <code>Pre-Seed</code>, <code>Seed</code>, <code>Angel</code>,
+          <code>Series A</code>–<code>Series J</code>, <code>Venture</code>, <code>Growth Equity</code>,
+          <code>Post-Ipo Debt</code>, <code>Post-Ipo Equity</code>, <code>Secondary Market</code>, <code>IPO</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;funding&quot;: {
+    &quot;stages&quot;: [&quot;Series A&quot;, &quot;Series B&quot;],
+    &quot;total_funding&quot;: { &quot;min&quot;: 1000000, &quot;max&quot;: 50000000 },
+    &quot;last_funding_date&quot;: { &quot;between&quot;: [&quot;2020-01-01&quot;, &quot;2020-12-31&quot;] }
+} }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "funding": {
+    "stages": ["Series A", "Series B"],
+    "total_funding": { "min": 1000000, "max": 50000000 },
+    "last_funding_date": { "between": ["2020-01-01", "2020-12-31"] }
+} }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>founded_year</code> — Founded year <span class="pill both">both</span></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;founded_year&quot;: { &quot;min&quot;: 2016, &quot;max&quot;: 2020 } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "founded_year": { "min": 2016, "max": 2020 } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>ownership</code> — Ownership</h3>
+        <p class="h2sub"><code>private</code> or <code>public</code> (lowercase).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;ownership&quot;: [&quot;private&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "ownership": ["private"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>business_type</code> — B2B / B2C <span class="pill both">both</span></h3>
+        <p class="h2sub">Values: <code>B2B</code>, <code>B2C</code> (uppercase).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;business_type&quot;: [&quot;B2B&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "business_type": ["B2B"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>product_service</code> — Product / Service <span class="pill both">both</span></h3>
+        <p class="h2sub">Values: <code>Product</code>, <code>Service</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;product_service&quot;: [&quot;Service&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "product_service": ["Service"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>profit_type</code> — Profit / Non-Profit <span class="pill both">both</span></h3>
+        <p class="h2sub">Values: <code>Profit</code>, <code>Non-Profit</code>, <code>Both</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;profit_type&quot;: [&quot;Non-Profit&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "profit_type": ["Non-Profit"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>govt_type</code> — Government / Non-Government <span class="pill both">both</span></h3>
+        <p class="h2sub">Values: <code>Government</code>, <code>Non-Government</code>, <code>Both</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;govt_type&quot;: [&quot;Government&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "govt_type": ["Government"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>retail_locations</code> — Number of retail locations</h3>
+        <p class="h2sub">Count of physical stores/locations (range).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;retail_locations&quot;: { &quot;min&quot;: 10, &quot;max&quot;: 100 } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "retail_locations": { "min": 10, "max": 100 } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>postal_code</code> — Postal code <span class="pill both">both</span></h3>
+        <p class="h2sub">Postal / ZIP codes as strings (preserves leading zeros).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;postal_code&quot;: [&quot;94105&quot;, &quot;10001&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "postal_code": ["94105", "10001"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>sic</code> — SIC code <span class="pill both">both</span></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;sic&quot;: [&quot;7372&quot;] }" onclick="copyCode(this)"><svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "sic": ["7372"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>naics</code> — NAICS code <span class="pill both">both</span></h3>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;naics&quot;: [&quot;541511&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "naics": ["541511"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>job_openings</code> — Active job openings <span class="pill both">both</span></h3>
+        <p class="h2sub">Filter companies by their open roles. All sub-fields optional; <code>posted_within_days</code>
+          is a number of days.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;job_openings&quot;: {
+    &quot;title&quot;: [&quot;Project Manager&quot;],
+    &quot;seniority&quot;: [&quot;Director&quot;],
+    &quot;location&quot;: [&quot;India::country&quot;],
+    &quot;posted_within_days&quot;: 60
+} }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "job_openings": {
+    "title": ["Project Manager"],
+    "seniority": ["Director"],
+    "location": ["India::country"],
+    "posted_within_days": 60
+} }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>employee_distribution</code> — Global presence <span class="pill both">both</span></h3>
+        <p class="h2sub">Two modes: <code>COUNTRY_COUNT</code> (at least N employees in at least K countries) or
+          <code>SPECIFIC_COUNTRIES</code> (at least N in each listed country).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;employee_distribution&quot;: [
+    { &quot;mode&quot;: &quot;SPECIFIC_COUNTRIES&quot;, &quot;employee_per_country&quot;: 10, &quot;countries&quot;: [&quot;united states&quot;, &quot;united kingdom&quot;] }
+] }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "employee_distribution": [
+    { "mode": "SPECIFIC_COUNTRIES", "employee_per_country": 10, "countries": ["united states", "united kingdom"] }
+] }</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-filters">
+    <div class="wrap">
+      <span class="section-tag">Section 3</span>
+      <h1 class="api-title">Contact filters</h1>
+      <p class="api-lead">Use these when <code>request_type</code> is <code>"Contact"</code>.</p>
+      <div class="errblock">
+        <h3><code>location</code> — Contact location <span class="pill both">both</span></h3>
+        <p class="h2sub">Same <code>"&lt;Name&gt;::&lt;type&gt;"</code> convention; targets the person's location.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;location&quot;: [&quot;New York::city&quot;, &quot;California::state&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "location": ["New York::city", "California::state"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>contact_name</code> — Contact name or LinkedIn URL</h3>
+        <p class="h2sub">Look up specific people by name or LinkedIn profile URL.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;contact_name&quot;: [&quot;John Smith&quot;, &quot;https://www.linkedin.com/in/janedoe/&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "contact_name": ["John Smith", "https://www.linkedin.com/in/janedoe/"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>job_title</code> — Job title</h3>
+        <p class="h2sub">The person's job title. Keep the department out (use <code>department</code>).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;job_title&quot;: [&quot;Software Engineer&quot;, &quot;Data Analyst&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "job_title": ["Software Engineer", "Data Analyst"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>department</code> — Department</h3>
+        <p class="h2sub">Recognized department name, e.g. <code>Finance</code>, <code>Marketing</code>,
+          <code>Sales</code>, <code>Human Resources</code>, <code>Information Technology</code>,
+          <code>Operations</code>, <code>Legal</code>. (For engineering/technical roles, use
+          <code>Information Technology</code>.)</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;department&quot;: [&quot;Finance&quot;, &quot;Marketing&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "department": ["Finance", "Marketing"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>seniority</code> — Seniority</h3>
+        <p class="h2sub">Ranked (high → low): <code>C Suite</code>, <code>President</code>, <code>Founder</code>,
+          <code>VP</code>, <code>Head</code>, <code>Director</code>, <code>Partner</code>, <code>Owner</code>,
+          <code>Manager</code>, <code>Consultant</code>, <code>Advisor</code>, <code>Senior</code>, <code>Entry</code>,
+          <code>Intern</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;seniority&quot;: [&quot;C Suite&quot;, &quot;VP&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "seniority": ["C Suite", "VP"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>designation</code> — Designation</h3>
+        <p class="h2sub">A more specific designation than seniority.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;designation&quot;: [&quot;Chief Executive Officer&quot;, &quot;Vice President&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "designation": ["Chief Executive Officer", "Vice President"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>email</code> — Email</h3>
+        <p class="h2sub">Full email addresses or a domain pattern (e.g. <code>@company.com</code>).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;email&quot;: [&quot;jane@company.com&quot;, &quot;@sprouts.ai&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "email": ["jane@company.com", "@sprouts.ai"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>skills</code> — Skills</h3>
+        <p class="h2sub">Skill names (lowercase).</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;skills&quot;: [&quot;python&quot;, &quot;machine learning&quot;, &quot;react&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "skills": ["python", "machine learning", "react"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>position_start_date</code> — Position start date</h3>
+        <p class="h2sub">When the person started their current role. Dates are <code>YYYY-MM-DD</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;position_start_date&quot;: { &quot;min&quot;: &quot;2023-01-01&quot;, &quot;max&quot;: &quot;2023-12-31&quot; } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "position_start_date": { "min": "2023-01-01", "max": "2023-12-31" } }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>recent_job_change_days</code> — Recently changed jobs</h3>
+        <p class="h2sub">People who changed jobs within the last N days.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;recent_job_change_days&quot;: 60 }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "recent_job_change_days": 60 }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>past_company</code> — Past company / role</h3>
+        <p class="h2sub">Filter by a person's previous company, title, and/or how recently they left
+          (<code>left_within_days</code>, in days). All sub-fields optional.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn" data-code="{ &quot;past_company&quot;: {
+    &quot;domain&quot;: [&quot;Google&quot;],
+    &quot;title&quot;: [&quot;Software Engineer&quot;],
+    &quot;left_within_days&quot;: 90
+} }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "past_company": {
+    "domain": ["Google"],
+    "title": ["Software Engineer"],
+    "left_within_days": 90
+} }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3><code>tag</code> — Tag</h3>
+        <p class="h2sub">Exclude contacts with specific tags.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;tag&quot;: { &quot;excludes&quot;: [&quot;do-not-contact&quot;] } }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "tag": { "excludes": ["do-not-contact"] } }</pre>
+        </div>
+      </div>
+      <div class="warn"><b>Heads up.</b> Using an account-only filter in a contact search (or vice versa)
+        returns <span class="status s4">422</span> with a message naming the offending field.</div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="wrap">
+      <span class="section-tag">Section 4</span>
+      <h1 class="api-title">Examples, response &amp; pagination</h1>
+
+      <h3>Account search</h3>
+      <p class="h2sub">Fintech companies in the US with 50–500 employees that raised a Series A:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl -X POST https://ml.sprouts.ai/utility/sproutsdata \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
+  -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -H &quot;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&quot; \
+  -d &#x27;{
+    &quot;request_type&quot;: &quot;Account&quot;,
+    &quot;page&quot;: 1,
+    &quot;page_size&quot;: 25,
+    &quot;filters&quot;: {
+      &quot;industry&quot;: [&quot;Financial Software&quot;, &quot;Financial Services&quot;],
+      &quot;location&quot;: [&quot;United States::country&quot;],
+      &quot;employee_count&quot;: { &quot;min&quot;: 50, &quot;max&quot;: 500 },
+      &quot;funding&quot;: { &quot;stages&quot;: [&quot;Series A&quot;] }
+    }
+  }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl -X POST https://ml.sprouts.ai/utility/sproutsdata \
+  -H "Content-Type: application/json" \
+  -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
+  -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -H "X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;" \
+  -d '{
+    "request_type": "Account",
+    "page": 1,
+    "page_size": 25,
+    "filters": {
+      "industry": ["Financial Software", "Financial Services"],
+      "location": ["United States::country"],
+      "employee_count": { "min": 50, "max": 500 },
+      "funding": { "stages": ["Series A"] }
+    }
+  }'</pre>
+      </div>
+
+      <h3>Contact search</h3>
+      <p class="h2sub">VPs and C-Suite in Information Technology at companies in California, capped at 5 contacts per
+        account:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl -X POST https://ml.sprouts.ai/utility/sproutsdata \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
+  -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -H &quot;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&quot; \
+  -d &#x27;{
+    &quot;request_type&quot;: &quot;Contact&quot;,
+    &quot;page&quot;: 1,
+    &quot;page_size&quot;: 25,
+    &quot;contacts_per_account&quot;: 5,
+    &quot;filters&quot;: {
+      &quot;department&quot;: [&quot;Information Technology&quot;],
+      &quot;seniority&quot;: [&quot;C Suite&quot;, &quot;VP&quot;],
+      &quot;location&quot;: [&quot;California::state&quot;]
+    }
+  }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl -X POST https://ml.sprouts.ai/utility/sproutsdata \
+  -H "Content-Type: application/json" \
+  -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
+  -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -H "X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;" \
+  -d '{
+    "request_type": "Contact",
+    "page": 1,
+    "page_size": 25,
+    "contacts_per_account": 5,
+    "filters": {
+      "department": ["Information Technology"],
+      "seniority": ["C Suite", "VP"],
+      "location": ["California::state"]
+    }
+  }'</pre>
+      </div>
+
+      <h2><span class="num">4.1</span>Response</h2>
+      <p class="h2sub">Returns a page of matching records:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;list&quot;: [ /* array of account or contact records */ ],
+  &quot;page&quot;: 1,
+  &quot;size&quot;: 25,
+  &quot;total_elements&quot;: 1432,
+  &quot;extra_params&quot;: { }
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "list": [ /* array of account or contact records */ ],
+  "page": 1,
+  "size": 25,
+  "total_elements": 1432,
+  "extra_params": { }
+}</pre>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">Field</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>list</code></td>
+              <td>Records on this page (account or contact objects).</td>
+            </tr>
+            <tr>
+              <td><code>page</code></td>
+              <td>The page number returned.</td>
+            </tr>
+            <tr>
+              <td><code>size</code></td>
+              <td>The page size used.</td>
+            </tr>
+            <tr>
+              <td><code>total_elements</code></td>
+              <td>Total records matching the filters.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Pagination.</b> Increment <code>page</code> until you've retrieved
+        <code>total_elements</code> records.
+      </div>
+    </div>
+  </section>
+
+  <section id="enrich">
+    <div class="wrap">
+      <span class="section-tag">API 02</span>
+      <h1 class="api-title">Enrich Contact Email &amp; Phone API</h1>
+      <p class="api-lead">Reveal a contact's work <b>email</b> and/or <b>phone number</b> from their LinkedIn profile
+        URL.</p>
+      <div class="endpoint-bar">
+        <div class="method">POST</div>
+        <div class="path"><span class="base">https://ml.sprouts.ai/utility</span><span
+            class="ep">/enrich-contact-email</span></div>
+      </div>
+      <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
+          POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
+
+      <h2><span class="num">5.1</span>Authentication</h2>
+      <p class="h2sub">Every request must include these headers:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:26%">Header</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>X-API-SECRET</code></td>
+              <td>Your API secret.</td>
+            </tr>
+            <tr>
+              <td><code>X-Login-Email</code></td>
+              <td>The login email of the account making the request.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Unlike <code>/sproutsdata</code>, this endpoint does <b>not</b> take an
+        <code>X-Customer-ID</code> header.</div>
+
+      <h2><span class="num">5.2</span>Request body</h2>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,  // required
+  &quot;enrich_email&quot;: true,    // reveal work email   (default true)
+  &quot;enrich_phone&quot;: false,   // reveal phone number (default false)
+  &quot;domain&quot;: &quot;company.com&quot;  // optional — improves match accuracy
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "linkedin_url": "https://www.linkedin.com/in/janedoe/",  // required
+  "enrich_email": true,    // reveal work email   (default true)
+  "enrich_phone": false,   // reveal phone number (default false)
+  "domain": "company.com"  // optional — improves match accuracy
+}</pre>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>linkedin_url</code></td>
+              <td>string</td>
+              <td class="req-yes">yes</td>
+              <td>—</td>
+              <td>LinkedIn profile URL. Must be non-empty.</td>
+            </tr>
+            <tr>
+              <td><code>enrich_email</code></td>
+              <td>boolean</td>
+              <td class="req-no">no</td>
+              <td><code>true</code></td>
+              <td>Reveal the contact's work email.</td>
+            </tr>
+            <tr>
+              <td><code>enrich_phone</code></td>
+              <td>boolean</td>
+              <td class="req-no">no</td>
+              <td><code>false</code></td>
+              <td>Reveal the contact's phone number.</td>
+            </tr>
+            <tr>
+              <td><code>domain</code></td>
+              <td>string</td>
+              <td class="req-no">no</td>
+              <td><code>null</code></td>
+              <td>Company domain. Optional, improves match accuracy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn"><b>At least one</b> of <code>enrich_email</code> or <code>enrich_phone</code> must be
+        <code>true</code> — both <code>false</code> is rejected with <span class="status s4">422</span>.
+      </div>
+
+      <h3>Field name aliases</h3>
+      <p class="h2sub">Field names accept both <code>snake_case</code> and <code>camelCase</code>:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:30%">Canonical</th>
+              <th>Also accepted</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>linkedin_url</code></td>
+              <td><code>linkedinUrl</code>, <code>LinkedinUrl</code>, <code>LinkedInUrl</code></td>
+            </tr>
+            <tr>
+              <td><code>enrich_email</code></td>
+              <td><code>enrichEmail</code></td>
+            </tr>
+            <tr>
+              <td><code>enrich_phone</code></td>
+              <td><code>enrichPhone</code></td>
+            </tr>
+            <tr>
+              <td><code>domain</code></td>
+              <td><code>Domain</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="num">5.3</span>Response</h2>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;email&quot;: &quot;jane.doe@company.com&quot;,  // null if not requested or not found
+  &quot;phone&quot;: &quot;+1-415-555-0132&quot;        // null if not requested or not found
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "email": "jane.doe@company.com",  // null if not requested or not found
+  "phone": "+1-415-555-0132"        // null if not requested or not found
+}</pre>
+      </div>
+      <div class="note">A field you didn't request is always <code>null</code>. A requested field is <code>null</code>
+        when no value was found — still a successful <span class="status s2">200</span>, not an error.</div>
+
+      <h2><span class="num">5.4</span>Examples</h2>
+      <h3>Reveal email only (default)</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
+  -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -d &#x27;{
+    &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;
+  }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H "Content-Type: application/json" \
+  -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
+  -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -d '{
+    "linkedin_url": "https://www.linkedin.com/in/janedoe/"
+  }'</pre>
+      </div>
+      <h3>Reveal both email and phone, with a domain hint</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
+  -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -d &#x27;{
+    &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
+    &quot;enrich_email&quot;: true,
+    &quot;enrich_phone&quot;: true,
+    &quot;domain&quot;: &quot;company.com&quot;
+  }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H "Content-Type: application/json" \
+  -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
+  -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -d '{
+    "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+    "enrich_email": true,
+    "enrich_phone": true,
+    "domain": "company.com"
+  }'</pre>
+      </div>
+      <h3>Phone only</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
+  -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -d &#x27;{
+    &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
+    &quot;enrich_email&quot;: false,
+    &quot;enrich_phone&quot;: true
+  }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl -X POST https://ml.sprouts.ai/utility/enrich-contact-email \
+  -H "Content-Type: application/json" \
+  -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
+  -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -d '{
+    "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+    "enrich_email": false,
+    "enrich_phone": true
+  }'</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div><img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAACJCAYAAADqp6bxAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuZWRhMmIzZiwgMjAyMS8xMS8xNC0xMjozMDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0wOC0wMVQxODowMzozMCswNTozMCIgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzUxODlmNzctNDY4MS01ZjRlLTgyZmUtOGIyNGI2NjA0YmE3IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NDcyMmExMjUtNjBiMC1kNTRkLWIxYTctMzM0NGI0ZThhZTM0IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjBiZTQ2YjQtNmMzYi03MTQxLWExMjItMTc1ZjUyZGU1NGE3Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGJlNDZiNC02YzNiLTcxNDEtYTEyMi0xNzVmNTJkZTU0YTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMDFUMTg6MDM6MzArMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozNTE4OWY3Ny00NjgxLTVmNGUtODJmZS04YjI0YjY2MDRiYTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4N3ks/AAAn+klEQVR4nO3de5gcZZ3o8W8zkk3ITFLckhBAinBJ1OdARUhY0V0qz9Hj5VHTkYtchMzwuAoCJxPx4Kq7ZrLurkcFMlHPgtd0kIuAmgbRRT3noaN7dEExFXbJjQQqS65ci8zMCWdyxjp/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"
+          alt="Sprouts"></div>
+      <div>Sprouts API Documentation &middot; v1.0</div>
+      <div><a class="to-top" href="#top">Back to top &uarr;</a></div>
+    </div>
+  </footer>
+  <script>
+    function copyCode(btn) {
+      const code = btn.getAttribute('data-code');
+      const done = () => {
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copied';
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => fallback(code, done));
+      } else { fallback(code, done); }
+    }
+    function fallback(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { }
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+
+</html>
