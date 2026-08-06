@@ -62,11 +62,26 @@ code,pre,.mono{font-family:var(--mono)}
 .sbnav{overflow-y:auto;padding:6px 12px 28px;flex:1}
 .sbnav::-webkit-scrollbar{width:9px}.sbnav::-webkit-scrollbar-thumb{background:#dfe6ee;border-radius:8px;border:2px solid var(--sidebar)}
 .nav-group{margin-top:14px}
-.nav-group > .grp-label{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
-  padding:6px 12px;display:flex;align-items:center;gap:8px}
-.nav-group > .grp-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--brand)}
+.nav-group > .grp-label{width:100%;font:inherit;font-size:10.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:var(--r-sm);
+  padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;
+  transition:background .12s,color .12s}
+.nav-group > .grp-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--brand);flex:none}
+.nav-group > .grp-label:hover{background:var(--brand-tint);color:var(--brand-dark)}
+.nav-group > .grp-label .gl{flex:1;min-width:0}
+.nav-group > .grp-label .chev{width:13px;height:13px;flex:none;opacity:.55;border-radius:4px;
+  transition:transform .18s ease,opacity .12s}
+.nav-group > .grp-label .chev:hover{opacity:1}
+.nav-group.open > .grp-label{color:var(--brand-dark)}
+.nav-group.open > .grp-label .chev{transform:rotate(90deg);opacity:.9}
+.nav-group > ul{display:none}
+.nav-group.open > ul{display:block}
+body.filtering .nav-group:not(.empty) > ul{display:block}
+body.filtering .sbnav li.miss{display:none}
+body.filtering .nav-group.empty{display:none}
 .sbnav ul{list-style:none}
-.sbnav li a{display:block;padding:6.5px 12px;border-radius:var(--r-sm);color:var(--ink);font-size:13.5px;position:relative;transition:background .12s,color .12s}
+.sbnav li a{display:flex;gap:8px;align-items:baseline;padding:6.5px 12px;border-radius:var(--r-sm);
+  color:var(--ink);font-size:13.5px;position:relative;transition:background .12s,color .12s}
 .sbnav li a:hover{background:var(--brand-tint);color:var(--brand-dark)}
 .sbnav li a.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
 .sbnav li a.active::before{content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:3px;height:16px;border-radius:0 3px 3px 0;background:var(--brand)}
@@ -191,15 +206,15 @@ body.filtering table.kv tbody th[scope=row]{width:30%}
 
 <aside class="sidebar">
   <div class="sb-head">
-    <div class="kicker">Browse Filters</div>
+    <div class="kicker">On this page</div>
   </div>
   <div class="search">
     <input id="search" type="search" placeholder="Search filters &amp; options…  ( / )" autocomplete="off" spellcheck="false" aria-label="Search filters and options">
   </div>
   <nav class="sbnav" aria-label="Filters">
-    <div class="nav-group"><div class="grp-label">Account</div><ul><li><a href="#industry">Industry</a></li><li><a href="#employee-count">Employee Count</a></li><li><a href="#revenue">Revenue</a></li><li><a href="#funding">Funding</a></li><li><a href="#founded-year">Founded Year</a></li><li><a href="#job-opening">Job Opening</a></li><li><a href="#b2b">B2B / B2C</a></li><li><a href="#profit">Profit / Non Profit</a></li><li><a href="#product">Product / Service</a></li><li><a href="#govt">Govt / Non Govt</a></li><li><a href="#global-presence">Global Presence</a></li></ul></div>
-    <div class="nav-group"><div class="grp-label">Contact</div><ul><li><a href="#department">Department</a></li><li><a href="#seniority">Seniority</a></li></ul></div>
-    <div class="nav-group"><div class="grp-label">Locations</div><ul><li><a href="#loc-us---states">US - States</a></li><li><a href="#loc-us---metro-regions">US - Metro Regions</a></li><li><a href="#loc-ca---provinces">CA - Provinces</a></li><li><a href="#loc-ca---metro-regions">CA - Metro Regions</a></li><li><a href="#loc-africa">Africa</a></li><li><a href="#loc-asia">Asia</a></li><li><a href="#loc-eastern-europe">Eastern Europe</a></li><li><a href="#loc-western-europe">Western Europe</a></li><li><a href="#loc-southern-europe">Southern Europe</a></li><li><a href="#loc-northern-europe">Northern Europe</a></li><li><a href="#loc-north-america">North America</a></li><li><a href="#loc-south-america">South America</a></li><li><a href="#loc-oceania">Oceania</a></li></ul></div>
+    <div class="nav-group"><button class="grp-label" type="button" aria-expanded="false" data-target="#level-account"><span class="gl">Account</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><ul><li><a href="#industry">Industry</a></li><li><a href="#employee-count">Employee Count</a></li><li><a href="#revenue">Revenue</a></li><li><a href="#funding">Funding</a></li><li><a href="#founded-year">Founded Year</a></li><li><a href="#job-opening">Job Opening</a></li><li><a href="#b2b">B2B / B2C</a></li><li><a href="#profit">Profit / Non Profit</a></li><li><a href="#product">Product / Service</a></li><li><a href="#govt">Govt / Non Govt</a></li><li><a href="#global-presence">Global Presence</a></li></ul></div>
+    <div class="nav-group"><button class="grp-label" type="button" aria-expanded="false" data-target="#level-contact"><span class="gl">Contact</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><ul><li><a href="#department">Department</a></li><li><a href="#seniority">Seniority</a></li></ul></div>
+    <div class="nav-group"><button class="grp-label" type="button" aria-expanded="false" data-target="#level-locations"><span class="gl">Locations</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><ul><li><a href="#loc-us---states">US - States</a></li><li><a href="#loc-us---metro-regions">US - Metro Regions</a></li><li><a href="#loc-ca---provinces">CA - Provinces</a></li><li><a href="#loc-ca---metro-regions">CA - Metro Regions</a></li><li><a href="#loc-africa">Africa</a></li><li><a href="#loc-asia">Asia</a></li><li><a href="#loc-eastern-europe">Eastern Europe</a></li><li><a href="#loc-western-europe">Western Europe</a></li><li><a href="#loc-southern-europe">Southern Europe</a></li><li><a href="#loc-northern-europe">Northern Europe</a></li><li><a href="#loc-north-america">North America</a></li><li><a href="#loc-south-america">South America</a></li><li><a href="#loc-oceania">Oceania</a></li></ul></div>
   </nav>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -396,7 +411,35 @@ const scrim=document.getElementById('scrim');
 function closeNav(){body.classList.remove('nav-open')}
 burger.addEventListener('click',()=>body.classList.toggle('nav-open'));
 scrim.addEventListener('click',closeNav);
-document.querySelectorAll('.sbnav a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=1024)closeNav();}));
+document.querySelectorAll('.sbnav a').forEach(a=>a.addEventListener('click',()=>{
+  jumpUntil=Date.now()+900;
+  if(window.innerWidth<=1024)closeNav();
+}));
+
+/* ---- Collapsible groups: open by default, label jumps, arrow collapses ---- */
+let jumpUntil=0;
+function jumpTo(sel){
+  jumpUntil=Date.now()+900;
+  const el=document.querySelector(sel);
+  if(el)el.scrollIntoView({block:'start'});
+}
+const groups=[...document.querySelectorAll('.sbnav .nav-group')];
+function setOpen(g,on){
+  g.classList.toggle('open',on);
+  const b=g.querySelector('.grp-label');
+  if(b)b.setAttribute('aria-expanded',on?'true':'false');
+}
+groups.forEach(g=>{
+  const btn=g.querySelector('.grp-label');
+  if(!btn)return;
+  btn.addEventListener('click',e=>{
+    if(e.target.closest('.chev')){setOpen(g,!g.classList.contains('open'));return;}
+    setOpen(g,true);
+    if(btn.dataset.target)jumpTo(btn.dataset.target);
+    if(window.innerWidth<=1024)closeNav();
+  });
+});
+groups.forEach(g=>setOpen(g,true));
 
 /* ---- Scroll-spy ---- */
 const links=[...document.querySelectorAll('.sbnav a')];
@@ -408,6 +451,7 @@ const spy=new IntersectionObserver((entries)=>{
       links.forEach(l=>l.classList.remove('active'));
       const a=map.get(e.target);
       if(a){a.classList.add('active');
+        if(Date.now()>jumpUntil){const g=a.closest('.nav-group');if(g)setOpen(g,true);}
         const nav=document.querySelector('.sbnav');
         const r=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();
         if(r.top<nr.top+40)nav.scrollTop-=(nr.top+40-r.top);
@@ -428,6 +472,21 @@ const noResTerm=document.getElementById('nr-term');
 function clearMarks(root){root.querySelectorAll('mark').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent));});}
 function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};}
 
+const linkTarget=new Map();
+links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)linkTarget.set(a,el);});
+function syncSidebar(on){
+  if(!on){
+    document.querySelectorAll('.sbnav li').forEach(li=>li.classList.remove('miss'));
+    groups.forEach(g=>g.classList.remove('empty'));
+    return;
+  }
+  links.forEach(a=>{
+    const li=a.closest('li'), el=linkTarget.get(a);
+    if(li)li.classList.toggle('miss',!(el&&el.classList.contains('hit')));
+  });
+  groups.forEach(g=>g.classList.toggle('empty',!g.querySelector('li:not(.miss)')));
+}
+
 const doSearch=debounce(()=>{
   const q=search.value.trim().toLowerCase();
   if(!q){
@@ -435,6 +494,7 @@ const doSearch=debounce(()=>{
     filters.forEach(f=>{f.classList.remove('hit');
       f.querySelectorAll('.chip,.tag,tr[data-search]').forEach(x=>x.classList.remove('hit'));});
     noRes.style.display='none';
+    syncSidebar(false);
     return;
   }
   body.classList.add('filtering');
@@ -457,6 +517,7 @@ const doSearch=debounce(()=>{
   levels.forEach(l=>{l.classList.toggle('hit-level',!!l.querySelector('.filter.hit'));});
   noRes.style.display=anyGlobal?'none':'block';
   if(!anyGlobal)noResTerm.textContent=search.value;
+  syncSidebar(true);
 },120);
 search.addEventListener('input',doSearch);
 // keyboard: / focuses search
