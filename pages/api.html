@@ -35,8 +35,9 @@
       --r-md: 10px;
       --r-lg: 14px;
       --nav-h: 60px;
-      --sub-h: 46px;
-      --stack-h: 106px;
+      --sbw: 296px;
+      --sidebar: #FBFCFD;
+      --brand-tint: #F1FCF5;
       --maxw: 1080px;
     }
 
@@ -47,6 +48,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
     }
 
     body {
@@ -56,7 +58,6 @@
       font-family: var(--sans);
       font-size: 16px;
       line-height: 1.6;
-      scroll-padding-top: var(--stack-h);
     }
 
     code,
@@ -146,45 +147,79 @@
       border-color: var(--brand-border);
     }
 
-    /* ---------- SECTION BAR ---------- */
-    .subnav {
-      position: sticky;
-      top: var(--nav-h);
-      z-index: 55;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: saturate(180%) blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
+    /* ---------- SIDEBAR (shared with the taxonomy page) ---------- */
+    .burger{appearance:none;border:1px solid var(--line);background:#fff;width:38px;height:34px;border-radius:var(--r-sm);
+      display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex:none}
+    .burger svg{width:18px;height:18px}
+    .sidebar{position:fixed;top:var(--nav-h);left:0;bottom:0;width:var(--sbw);background:var(--sidebar);
+      border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:50;overflow:hidden}
+    .sb-head{padding:16px 18px 14px;border-bottom:1px solid var(--line-soft)}
+    .sb-head .kicker{font-size:10.5px;letter-spacing:.14em;color:var(--brand-dark);font-weight:700;text-transform:uppercase}
+    .search{padding:10px 18px}
+    .search input{width:100%;border:1px solid var(--line);border-radius:var(--r-md);padding:9px 12px 9px 34px;font:inherit;font-size:13.5px;color:var(--ink);
+      background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6675' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m21 21-4.3-4.3'/></svg>") 11px 50% no-repeat;background-size:15px}
+    .search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+    .sbnav{overflow-y:auto;padding:6px 12px 28px;flex:1}
+    .sbnav::-webkit-scrollbar{width:9px}
+    .sbnav::-webkit-scrollbar-thumb{background:#dfe6ee;border-radius:8px;border:2px solid var(--sidebar)}
+    .nav-group{margin-top:14px}
+    .nav-group > .grp-label{width:100%;font:inherit;font-size:10.5px;font-weight:700;letter-spacing:.13em;
+      text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:var(--r-sm);
+      padding:8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;
+      transition:background .12s,color .12s}
+    .nav-group > .grp-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--brand);flex:none}
+    .nav-group > .grp-label:hover{background:var(--brand-tint);color:var(--brand-dark)}
+    .nav-group > .grp-label .gn{font-family:var(--mono);color:var(--brand-dark);letter-spacing:0;flex:none}
+    .nav-group > .grp-label .gl{flex:1;min-width:0}
+    .nav-group > .grp-label .chev{width:13px;height:13px;flex:none;opacity:.55;border-radius:4px;
+      transition:transform .18s ease,opacity .12s}
+    .nav-group > .grp-label .chev:hover{opacity:1}
+    .nav-group.open > .grp-label{color:var(--brand-dark)}
+    .nav-group.open > .grp-label .chev{transform:rotate(90deg);opacity:.9}
+    .nav-group > ul{display:none}
+    .nav-group.open > ul{display:block}
+    .sbnav.filtering .nav-group:not(.empty) > ul{display:block}
+    .sbnav ul{list-style:none;margin:0;padding:0}
+    .sbnav li a{display:flex;gap:8px;align-items:baseline;padding:6.5px 12px;border-radius:var(--r-sm);
+      color:var(--ink);font-size:13.5px;position:relative;transition:background .12s,color .12s}
+    .sbnav li a .n{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none;min-width:44px}
+    .sbnav li.sub a{padding-left:26px}
 
-    .subnav-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 40px);
-      height: var(--sub-h);
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    /* second level: a topic inside an API */
+    .sbnav .sub-label{width:100%;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);
+      background:none;border:0;border-radius:var(--r-sm);padding:6.5px 12px;display:flex;gap:8px;
+      align-items:baseline;cursor:pointer;text-align:left;transition:background .12s,color .12s}
+    .sbnav .sub-label .n{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);
+      flex:none;min-width:44px}
+    .sbnav .sub-label .gl{flex:1;min-width:0}
+    .sbnav .sub-label .chev{width:12px;height:12px;flex:none;opacity:.5;align-self:center;
+      transition:transform .18s ease,opacity .12s}
+    .sbnav .sub-label:hover{background:var(--brand-tint);color:var(--brand-dark)}
+    .sbnav .sub-label:hover .n{color:var(--brand-dark)}
+    .sbnav .sub-label:hover .chev{color:var(--brand-dark);opacity:.9}
+    .sbnav li.sub-group.open > .sub-label{color:var(--brand-dark)}
+    .sbnav li.sub-group.open > .sub-label .chev{transform:rotate(90deg);opacity:.9}
+    .sbnav li.sub-group > ul{display:none}
+    .sbnav li.sub-group.open > ul{display:block}
+    .sbnav.filtering li.sub-group:not(.empty) > ul{display:block}
+    .sbnav.filtering li.sub-group.empty{display:none}
+    .sbnav li a:hover .n,.sbnav li a.active .n{color:var(--brand-dark)}
+    .sbnav li a:hover{background:var(--brand-tint);color:var(--brand-dark)}
+    .sbnav li a.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+    .sbnav li a.active::before{content:"";position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+      width:3px;height:16px;border-radius:0 3px 3px 0;background:var(--brand)}
+    .sbnav li a .mono-key{font-family:var(--mono);font-size:12.5px}
+    .sbnav .sb-none{display:none;padding:14px 12px;color:var(--muted);font-size:13px}
+    .sbnav.filtering .nav-group.empty{display:none}
+    .sbnav.filtering li.miss{display:none}
+    .sbnav.filtering .sb-none.show{display:block}
+    .scrim{position:fixed;inset:0;background:rgba(14,23,38,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:45}
+    body.nav-open .scrim{opacity:1;pointer-events:auto}
 
-    .subnav-inner::-webkit-scrollbar {
-      display: none;
-    }
-
-    .subnav a {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: var(--r-sm);
-      white-space: nowrap;
-    }
-
-    .subnav a:hover {
-      color: var(--brand-dark);
-      background: var(--brand-soft);
-    }
+    /* ---------- CONTENT COLUMN ---------- */
+    .main{margin-left:var(--sbw);max-width:var(--maxw)}
+    .main .wrap{margin:0}
+    .main .hero .cover-mid,.main .hero .cover-foot{margin-left:0;margin-right:0}
 
     /* ---------- CONTAINER ---------- */
     .wrap {
@@ -196,6 +231,7 @@
     section {
       padding: clamp(36px, 6vw, 64px) 0;
       border-top: 1px solid var(--line-soft);
+      scroll-margin-top: var(--nav-h);
     }
 
     section:first-of-type {
@@ -347,10 +383,12 @@
       font-weight: 800;
       letter-spacing: -0.01em;
       margin: 38px 0 8px;
-      scroll-margin-top: calc(var(--stack-h) + 12px);
+      scroll-margin-top: calc(var(--nav-h) + 16px);
     }
 
-    h2 .num {
+    h1.api-title .num,
+    h2 .num,
+    h3 .num {
       color: var(--brand-dark);
       font-weight: 800;
       margin-right: 10px;
@@ -367,6 +405,7 @@
       font-size: 16px;
       font-weight: 700;
       margin: 26px 0 8px;
+      scroll-margin-top: calc(var(--nav-h) + 16px);
     }
 
     h3 code {
@@ -737,11 +776,14 @@
 
     /* ---------- FOOTER ---------- */
     .site-foot {
+      margin-left: var(--sbw);
       border-top: 1px solid var(--line);
       background: var(--bg-soft);
     }
 
     .site-foot .wrap {
+      max-width: var(--maxw);
+      margin: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -765,6 +807,36 @@
     }
 
     /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+      :root {
+        --sbw: 0px;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        width: 300px;
+        transition: transform .24s ease;
+        box-shadow: 0 0 40px rgba(14, 23, 38, .12);
+      }
+
+      body.nav-open .sidebar {
+        transform: translateX(0);
+      }
+
+      .main {
+        margin-left: 0;
+        max-width: 100%;
+      }
+
+      .site-foot {
+        margin-left: 0;
+      }
+    }
+
     @media (max-width: 860px) {
       .nav {
         gap: 10px;
@@ -910,6 +982,11 @@
 
 <body>
   <nav class="nav">
+    <button class="burger" id="burger" aria-label="Open section navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
     <a class="brand" href="/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAACJCAYAAADqp6bxAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuZWRhMmIzZiwgMjAyMS8xMS8xNC0xMjozMDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0wOC0wMVQxODowMzozMCswNTozMCIgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzUxODlmNzctNDY4MS01ZjRlLTgyZmUtOGIyNGI2NjA0YmE3IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NDcyMmExMjUtNjBiMC1kNTRkLWIxYTctMzM0NGI0ZThhZTM0IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjBiZTQ2YjQtNmMzYi03MTQxLWExMjItMTc1ZjUyZGU1NGE3Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGJlNDZiNC02YzNiLTcxNDEtYTEyMi0xNzVmNTJkZTU0YTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMDFUMTg6MDM6MzArMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozNTE4OWY3Ny00NjgxLTVmNGUtODJmZS04YjI0YjY2MDRiYTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4N3ks/AAAn+klEQVR4nO3de5gcZZ3o8W8zkk3ITFLckhBAinBJ1OdARUhY0V0qz9Hj5VHTkYtchMzwuAoCJxPx4Kq7ZrLurkcFMlHPgtd0kIuAmgbRRT3noaN7dEExFXbJjQQqS65ci8zMCWdyxjp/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" alt="Sprouts"><span class="tag">API Docs</span></a>
     <div class="links">
       <a href="/">Home</a>
@@ -919,18 +996,98 @@
     </div>
   </nav>
 
-  <div class="subnav">
-    <div class="subnav-inner">
-      <a href="#overview">Overview</a>
-      <a href="#data">Data API</a>
-      <a href="#account-filters">Account Filters</a>
-      <a href="#contact-filters">Contact Filters</a>
-      <a href="#examples">Examples</a>
-      <a href="#enrich">Enrichment API</a>
-    </div>
-  </div>
 
-  <header class="hero" id="top">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="kicker">On this page</div>
+    </div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search endpoints &amp; filters&hellip;  ( / )" autocomplete="off"
+        spellcheck="false" aria-label="Search endpoints and filters">
+    </div>
+    <nav class="sbnav" aria-label="Page sections">
+    <div class="nav-group">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#top" data-search="getting started overview introduction conventions headers placeholders json https post"><span class="gl">Getting started</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#overview" data-search="conventions conventions headers json https post placeholders api secret login email customer id">Conventions</a></li>
+    </ul></div>
+    <div class="nav-group">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#data" data-search="api 1 data api sproutsdata search accounts companies contacts people filters"><span class="gn">1</span><span class="gl">Data API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#d-authentication" data-search="authentication authentication headers x-api-secret x-login-email x-customer-id 401 authentication 1.1"><span class="n">1.1</span>Authentication</a></li>
+      <li><a href="#d-request-body" data-search="request body request body request_type filters page page_size contacts_per_account account_type contact_type net_new saved request body 1.2"><span class="n">1.2</span>Request body</a></li>
+      <li><a href="#d-the-filters-object" data-search="the filters object filters object includes excludes includeall min max ranges dates the filters object 1.3"><span class="n">1.3</span>The filters object</a></li>
+      <li class="sub-group">
+        <button class="sub-label" type="button" aria-expanded="false" data-target="#account-filters" data-search="account filters 1.4"><span class="n">1.4</span><span class="gl">Account filters</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <ul>
+          <li class="sub"><a href="#af-location" data-search="location headquarters location location 2.1 1.4.1"><span class="n">1.4.1</span>Location</a></li>
+          <li class="sub"><a href="#af-company" data-search="company company name or website company 2.2 1.4.2"><span class="n">1.4.2</span>Company</a></li>
+          <li class="sub"><a href="#af-industry" data-search="industry industry industry 2.3 1.4.3"><span class="n">1.4.3</span>Industry</a></li>
+          <li class="sub"><a href="#af-company_keyword" data-search="company_keyword company keyword company keyword 2.4 1.4.4"><span class="n">1.4.4</span>Company Keyword</a></li>
+          <li class="sub"><a href="#af-keywords" data-search="keywords words in the company name or description keywords 2.5 1.4.5"><span class="n">1.4.5</span>Keywords</a></li>
+          <li class="sub"><a href="#af-technology" data-search="technology technology used technology 2.6 1.4.6"><span class="n">1.4.6</span>Technology</a></li>
+          <li class="sub"><a href="#af-employee_count" data-search="employee_count employee count employee count 2.7 1.4.7"><span class="n">1.4.7</span>Employee Count</a></li>
+          <li class="sub"><a href="#af-employee_by_department" data-search="employee_by_department employees by department employee by department 2.8 1.4.8"><span class="n">1.4.8</span>Employee by Department</a></li>
+          <li class="sub"><a href="#af-revenue" data-search="revenue annual revenue (usd) revenue 2.9 1.4.9"><span class="n">1.4.9</span>Revenue</a></li>
+          <li class="sub"><a href="#af-funding" data-search="funding funding funding 2.10 1.4.10"><span class="n">1.4.10</span>Funding</a></li>
+          <li class="sub"><a href="#af-founded_year" data-search="founded_year founded year founded year 2.11 1.4.11"><span class="n">1.4.11</span>Founded Year</a></li>
+          <li class="sub"><a href="#af-business_type" data-search="business_type b2b / b2c business type 2.12 1.4.12"><span class="n">1.4.12</span>Business Type</a></li>
+          <li class="sub"><a href="#af-product_service" data-search="product_service product / service product service 2.13 1.4.13"><span class="n">1.4.13</span>Product Service</a></li>
+          <li class="sub"><a href="#af-profit_type" data-search="profit_type profit / non-profit profit type 2.14 1.4.14"><span class="n">1.4.14</span>Profit Type</a></li>
+          <li class="sub"><a href="#af-govt_type" data-search="govt_type government / non-government govt type 2.15 1.4.15"><span class="n">1.4.15</span>Govt Type</a></li>
+          <li class="sub"><a href="#af-postal_code" data-search="postal_code postal code postal code 2.16 1.4.16"><span class="n">1.4.16</span>Postal Code</a></li>
+          <li class="sub"><a href="#af-sic" data-search="sic sic code sic 2.17 1.4.17"><span class="n">1.4.17</span>SIC</a></li>
+          <li class="sub"><a href="#af-naics" data-search="naics naics code naics 2.18 1.4.18"><span class="n">1.4.18</span>NAICS</a></li>
+          <li class="sub"><a href="#af-job_openings" data-search="job_openings active job openings job openings 2.19 1.4.19"><span class="n">1.4.19</span>Job Openings</a></li>
+          <li class="sub"><a href="#af-employee_distribution" data-search="employee_distribution global presence employee distribution 2.20 1.4.20"><span class="n">1.4.20</span>Employee Distribution</a></li>
+        </ul>
+      </li>
+      <li class="sub-group">
+        <button class="sub-label" type="button" aria-expanded="false" data-target="#contact-filters" data-search="contact filters 1.5"><span class="n">1.5</span><span class="gl">Contact filters</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <ul>
+          <li class="sub"><a href="#cf-company" data-search="company current company employer 1.5.1 sprouts.ai google.com name website"><span class="n">1.5.1</span>Company</a></li>
+          <li class="sub"><a href="#cf-location" data-search="location contact location location 3.1 1.5.2"><span class="n">1.5.2</span>Location</a></li>
+          <li class="sub"><a href="#cf-contact_name" data-search="contact_name contact name or linkedin url contact name 3.2 1.5.3"><span class="n">1.5.3</span>Contact Name</a></li>
+          <li class="sub"><a href="#cf-job_title" data-search="job_title job title job title 3.3 1.5.4"><span class="n">1.5.4</span>Job Title</a></li>
+          <li class="sub"><a href="#cf-department" data-search="department department department 3.4 1.5.5"><span class="n">1.5.5</span>Department</a></li>
+          <li class="sub"><a href="#cf-seniority" data-search="seniority seniority seniority 3.5 1.5.6"><span class="n">1.5.6</span>Seniority</a></li>
+          <li class="sub"><a href="#cf-designation" data-search="designation designation designation 3.6 1.5.7"><span class="n">1.5.7</span>Designation</a></li>
+          <li class="sub"><a href="#cf-position_start_date" data-search="position_start_date position start date position start date 3.7 1.5.8"><span class="n">1.5.8</span>Position Start Date</a></li>
+          <li class="sub"><a href="#cf-recent_job_change_days" data-search="recent_job_change_days recently changed jobs recent job change days 3.8 1.5.9"><span class="n">1.5.9</span>Recent Job Change Days</a></li>
+          <li class="sub"><a href="#cf-past_company" data-search="past_company past company / role past company 3.9 1.5.10"><span class="n">1.5.10</span>Past Company</a></li>
+        </ul>
+      </li>
+      <li class="sub-group">
+        <button class="sub-label" type="button" aria-expanded="false" data-target="#examples" data-search="examples 1.6"><span class="n">1.6</span><span class="gl">Examples</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <ul>
+          <li class="sub"><a href="#ex-account-search" data-search="account search account search 4.1 1.6.1"><span class="n">1.6.1</span>Account search</a></li>
+          <li class="sub"><a href="#ex-contact-search" data-search="contact search contact search 4.2 1.6.2"><span class="n">1.6.2</span>Contact search</a></li>
+        </ul>
+      </li>
+      <li><a href="#response" data-search="response 1.7"><span class="n">1.7</span>Response</a></li>
+    </ul></div>
+    <div class="nav-group">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#enrich" data-search="api 2 enrichment api enrich-contact-email reveal email phone linkedin"><span class="gn">2</span><span class="gl">Enrichment API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#en-authentication" data-search="authentication enrichment authentication headers api secret authentication 6.1 2.1"><span class="n">2.1</span>Authentication</a></li>
+      <li><a href="#en-request-body" data-search="request body enrichment request body linkedin_url enrich_email enrich_phone domain request body 6.2 2.2"><span class="n">2.2</span>Request body</a></li>
+      <li><a href="#en-response" data-search="response enrichment response email phone null not found response 6.3 2.3"><span class="n">2.3</span>Response</a></li>
+      <li class="sub-group">
+        <button class="sub-label" type="button" aria-expanded="false" data-target="#en-examples" data-search="examples enrichment examples curl email only phone only both examples 6.4 2.4"><span class="n">2.4</span><span class="gl">Examples</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <ul>
+          <li class="sub"><a href="#en-reveal-email-only-default" data-search="reveal email only (default) 6.4.1 6.5 2.4.1"><span class="n">2.4.1</span>Reveal email only (default)</a></li>
+          <li class="sub"><a href="#en-reveal-both-email-and-phone-with-a-domain-hint" data-search="reveal both email and phone, with a domain hint 6.4.2 6.6 2.4.2"><span class="n">2.4.2</span>Reveal both email and phone, with a domain hint</a></li>
+          <li class="sub"><a href="#en-phone-only" data-search="phone only 6.4.3 6.7 2.4.3"><span class="n">2.4.3</span>Phone only</a></li>
+        </ul>
+      </li>
+    </ul></div>
+      <div class="sb-none">No section matches that term.</div>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="top">
+  <header class="hero">
     <div class="cover-mid">
       <span class="cover-eyebrow">API Reference</span>
       <h1 class="cover-title">Sprouts <span class="accent">Data &amp; Enrichment</span><br>API Documentation</h1>
@@ -962,7 +1119,7 @@
 
   <section id="overview">
     <div class="wrap">
-      <span class="section-tag">Overview</span>
+      <span class="section-tag">Getting started</span>
       <h1 class="api-title">Conventions</h1>
       <p class="api-lead">Both APIs are JSON-over-HTTPS and use <code>POST</code>, authenticating with request
         headers. Throughout, replace the placeholders <code>&lt;YOUR_API_SECRET&gt;</code>,
@@ -986,7 +1143,7 @@
 
   <section id="data">
     <div class="wrap">
-      <span class="section-tag">API 01</span>
+      <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title">Sprouts Data API</h1>
       <p class="api-lead">Search Sprouts' company and people database for <b>accounts</b> (companies) and
         <b>contacts</b> (people). A single endpoint serves both — switch with the <code>request_type</code> field.
@@ -999,7 +1156,7 @@
       <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
           POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
 
-      <h2><span class="num">1.1</span>Authentication</h2>
+      <h2 id="d-authentication"><span class="num">1.1</span>Authentication</h2>
       <p class="h2sub">Every request must include these headers:</p>
       <div class="table-scroll">
         <table>
@@ -1026,7 +1183,7 @@
         </table>
       </div>
 
-      <h2><span class="num">1.2</span>Request body</h2>
+      <h2 id="d-request-body"><span class="num">1.2</span>Request body</h2>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
@@ -1130,7 +1287,7 @@
         outside that pair, returns <span class="status s4">422</span> with <code>detail</code> in the
         array form.</div>
 
-      <h2><span class="num">1.3</span>The <code>filters</code> object</h2>
+      <h2 id="d-the-filters-object"><span class="num">1.3</span>The <code>filters</code> object</h2>
       <p class="h2sub">A flat object: each key is a field name, each value the constraint. All filters must match
         (logical AND); within a list-valued filter, any value may match (logical OR).</p>
       <div class="code-wrap">
@@ -1165,13 +1322,13 @@
 
   <section id="account-filters">
     <div class="wrap">
-      <span class="section-tag">Section 2</span>
-      <h1 class="api-title">Account filters</h1>
+      <span class="section-tag">API 01 &middot; Data API</span>
+      <h1 class="api-title"><span class="num">1.4</span>Account filters</h1>
       <p class="api-lead">Use these when <code>request_type</code> is <code>"Account"</code>. Filters marked
         <span class="pill both">both</span> also work in a contact search (filtering by the contact's company).
       </p>
       <div class="errblock">
-        <h3><code>location</code> — Headquarters location</h3>
+        <h3 id="af-location"><span class="num">1.4.1</span><code>location</code> — Headquarters location</h3>
         <p class="h2sub">Filter by the company's HQ location. Each value is <code>"&lt;Name&gt;::&lt;type&gt;"</code>
           where <code>type</code> is <code>country</code>, <code>state</code>, <code>city</code>, or
           <code>region</code>.</p>
@@ -1189,7 +1346,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>company</code> — Company name or website</h3>
+        <h3 id="af-company"><span class="num">1.4.2</span><code>company</code> — Company name or website</h3>
         <p class="h2sub">Match specific companies by name or website.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1205,7 +1362,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>industry</code> — Industry <span class="pill both">both</span></h3>
+        <h3 id="af-industry"><span class="num">1.4.3</span><code>industry</code> — Industry <span class="pill both">both</span></h3>
         <p class="h2sub">Filter by industry. Use recognized industry names (e.g. <code>"Financial Software"</code>,
           <code>"Healthcare"</code>, <code>"Retail"</code>).</p>
         <div class="code-wrap">
@@ -1222,7 +1379,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>company_keyword</code> — Company keyword <span class="pill both">both</span></h3>
+        <h3 id="af-company_keyword"><span class="num">1.4.4</span><code>company_keyword</code> — Company keyword <span class="pill both">both</span></h3>
         <p class="h2sub">Free-form descriptors that aren't formal industries (e.g. <code>startup</code>,
           <code>unicorn</code>, <code>enterprise</code>, <code>women-led</code>).</p>
         <div class="code-wrap">
@@ -1239,7 +1396,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>keywords</code> — Words in the company name or description</h3>
+        <h3 id="af-keywords"><span class="num">1.4.5</span><code>keywords</code> — Words in the company name or description</h3>
         <p class="h2sub">Match literal words in a company's name and/or description. Pick exactly one scope key —
           <code>includes</code> (any word), <code>includeAll</code> (all words), or <code>excludes</code>. Optional
           <code>fields</code> targets <code>["companyName"]</code> or <code>["companyDescription"]</code>; omit to
@@ -1272,7 +1429,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>technology</code> — Technology used <span class="pill both">both</span></h3>
+        <h3 id="af-technology"><span class="num">1.4.6</span><code>technology</code> — Technology used <span class="pill both">both</span></h3>
         <p class="h2sub">Filter by commercially-named products the company uses. Include name variations in the same
           array.</p>
         <div class="code-wrap">
@@ -1289,7 +1446,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>employee_count</code> — Employee count <span class="pill both">both</span></h3>
+        <h3 id="af-employee_count"><span class="num">1.4.7</span><code>employee_count</code> — Employee count <span class="pill both">both</span></h3>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
@@ -1304,7 +1461,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>employee_by_department</code> — Employees by department <span class="pill both">both</span></h3>
+        <h3 id="af-employee_by_department"><span class="num">1.4.8</span><code>employee_by_department</code> — Employees by department <span class="pill both">both</span></h3>
         <p class="h2sub">Headcount for a specific department. Department names are keys; each maps to a
           <code>min</code>/<code>max</code> range.</p>
         <div class="code-wrap">
@@ -1321,7 +1478,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>revenue</code> — Annual revenue (USD) <span class="pill both">both</span></h3>
+        <h3 id="af-revenue"><span class="num">1.4.9</span><code>revenue</code> — Annual revenue (USD) <span class="pill both">both</span></h3>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
@@ -1336,7 +1493,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>funding</code> — Funding <span class="pill both">both</span></h3>
+        <h3 id="af-funding"><span class="num">1.4.10</span><code>funding</code> — Funding <span class="pill both">both</span></h3>
         <p class="h2sub">Filter by funding stage, total funding, and/or last funding date. All sub-fields optional.
           Valid stages: <code>Pre-Seed</code>, <code>Seed</code>, <code>Angel</code>,
           <code>Series A</code>–<code>Series J</code>, <code>Venture</code>, <code>Growth Equity</code>,
@@ -1361,7 +1518,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>founded_year</code> — Founded year <span class="pill both">both</span></h3>
+        <h3 id="af-founded_year"><span class="num">1.4.11</span><code>founded_year</code> — Founded year <span class="pill both">both</span></h3>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
@@ -1376,7 +1533,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>business_type</code> — B2B / B2C <span class="pill both">both</span></h3>
+        <h3 id="af-business_type"><span class="num">1.4.12</span><code>business_type</code> — B2B / B2C <span class="pill both">both</span></h3>
         <p class="h2sub">Values: <code>B2B</code>, <code>B2C</code> (uppercase).</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1391,7 +1548,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>product_service</code> — Product / Service <span class="pill both">both</span></h3>
+        <h3 id="af-product_service"><span class="num">1.4.13</span><code>product_service</code> — Product / Service <span class="pill both">both</span></h3>
         <p class="h2sub">Values: <code>Product</code>, <code>Service</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1406,7 +1563,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>profit_type</code> — Profit / Non-Profit <span class="pill both">both</span></h3>
+        <h3 id="af-profit_type"><span class="num">1.4.14</span><code>profit_type</code> — Profit / Non-Profit <span class="pill both">both</span></h3>
         <p class="h2sub">Values: <code>Profit</code>, <code>Non-Profit</code>, <code>Both</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1421,7 +1578,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>govt_type</code> — Government / Non-Government <span class="pill both">both</span></h3>
+        <h3 id="af-govt_type"><span class="num">1.4.15</span><code>govt_type</code> — Government / Non-Government <span class="pill both">both</span></h3>
         <p class="h2sub">Values: <code>Government</code>, <code>Non-Government</code>, <code>Both</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1436,7 +1593,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>postal_code</code> — Postal code <span class="pill both">both</span></h3>
+        <h3 id="af-postal_code"><span class="num">1.4.16</span><code>postal_code</code> — Postal code <span class="pill both">both</span></h3>
         <p class="h2sub">Postal / ZIP codes as strings (preserves leading zeros).</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1451,7 +1608,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>sic</code> — SIC code <span class="pill both">both</span></h3>
+        <h3 id="af-sic"><span class="num">1.4.17</span><code>sic</code> — SIC code <span class="pill both">both</span></h3>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
@@ -1465,7 +1622,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>naics</code> — NAICS code <span class="pill both">both</span></h3>
+        <h3 id="af-naics"><span class="num">1.4.18</span><code>naics</code> — NAICS code <span class="pill both">both</span></h3>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
@@ -1479,7 +1636,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>job_openings</code> — Active job openings <span class="pill both">both</span></h3>
+        <h3 id="af-job_openings"><span class="num">1.4.19</span><code>job_openings</code> — Active job openings <span class="pill both">both</span></h3>
         <p class="h2sub">Filter companies by their open roles. All sub-fields optional; <code>posted_within_days</code>
           is a number of days.</p>
         <div class="code-wrap">
@@ -1504,7 +1661,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>employee_distribution</code> — Global presence <span class="pill both">both</span></h3>
+        <h3 id="af-employee_distribution"><span class="num">1.4.20</span><code>employee_distribution</code> — Global presence <span class="pill both">both</span></h3>
         <p class="h2sub">Two modes: <code>COUNTRY_COUNT</code> (at least N employees in at least K countries) or
           <code>SPECIFIC_COUNTRIES</code> (at least N in each listed country).</p>
         <div class="code-wrap">
@@ -1527,11 +1684,28 @@
 
   <section id="contact-filters">
     <div class="wrap">
-      <span class="section-tag">Section 3</span>
-      <h1 class="api-title">Contact filters</h1>
+      <span class="section-tag">API 01 &middot; Data API</span>
+      <h1 class="api-title"><span class="num">1.5</span>Contact filters</h1>
       <p class="api-lead">Use these when <code>request_type</code> is <code>"Contact"</code>.</p>
       <div class="errblock">
-        <h3><code>location</code> — Contact location <span class="pill both">both</span></h3>
+        <h3 id="cf-company"><span class="num">1.5.1</span><code>company</code> &mdash; Current company</h3>
+        <p class="h2sub">Return contacts who work at these companies. Values are company names, websites or company linkedin url, the same
+          form the account-side <code>company</code> filter accepts.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;company&quot;: [&quot;Sprouts.ai&quot;, &quot;google.com&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "company": ["Sprouts.ai", "google.com"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3 id="cf-location"><span class="num">1.5.2</span><code>location</code> — Contact location <span class="pill both">both</span></h3>
         <p class="h2sub">Same <code>"&lt;Name&gt;::&lt;type&gt;"</code> convention; targets the person's location.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1547,7 +1721,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>contact_name</code> — Contact name or LinkedIn URL</h3>
+        <h3 id="cf-contact_name"><span class="num">1.5.3</span><code>contact_name</code> — Contact name or LinkedIn URL</h3>
         <p class="h2sub">Look up specific people by name or LinkedIn profile URL.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1563,7 +1737,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>job_title</code> — Job title</h3>
+        <h3 id="cf-job_title"><span class="num">1.5.4</span><code>job_title</code> — Job title</h3>
         <p class="h2sub">The person's job title. Keep the department out (use <code>department</code>).</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1579,7 +1753,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>department</code> — Department</h3>
+        <h3 id="cf-department"><span class="num">1.5.5</span><code>department</code> — Department</h3>
         <p class="h2sub">Recognized department name, e.g. <code>Finance</code>, <code>Marketing</code>,
           <code>Sales</code>, <code>Human Resources</code>, <code>Information Technology</code>,
           <code>Operations</code>, <code>Legal</code>. (For engineering/technical roles, use
@@ -1598,7 +1772,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>seniority</code> — Seniority</h3>
+        <h3 id="cf-seniority"><span class="num">1.5.6</span><code>seniority</code> — Seniority</h3>
         <p class="h2sub">Ranked (high → low): <code>C Suite</code>, <code>President</code>, <code>Founder</code>,
           <code>VP</code>, <code>Head</code>, <code>Director</code>, <code>Partner</code>, <code>Owner</code>,
           <code>Manager</code>, <code>Consultant</code>, <code>Advisor</code>, <code>Senior</code>, <code>Entry</code>,
@@ -1616,7 +1790,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>designation</code> — Designation</h3>
+        <h3 id="cf-designation"><span class="num">1.5.7</span><code>designation</code> — Designation</h3>
         <p class="h2sub">A more specific designation than seniority.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1632,7 +1806,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>position_start_date</code> — Position start date</h3>
+        <h3 id="cf-position_start_date"><span class="num">1.5.8</span><code>position_start_date</code> — Position start date</h3>
         <p class="h2sub">When the person started their current role. Dates are <code>YYYY-MM-DD</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1648,7 +1822,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>recent_job_change_days</code> — Recently changed jobs</h3>
+        <h3 id="cf-recent_job_change_days"><span class="num">1.5.9</span><code>recent_job_change_days</code> — Recently changed jobs</h3>
         <p class="h2sub">People who changed jobs within the last N days.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1663,7 +1837,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3><code>past_company</code> — Past company / role</h3>
+        <h3 id="cf-past_company"><span class="num">1.5.10</span><code>past_company</code> — Past company / role</h3>
         <p class="h2sub">Filter by a person's previous company, title, and/or how recently they left
           (<code>left_within_days</code>, in days). All sub-fields optional.</p>
         <div class="code-wrap">
@@ -1692,10 +1866,10 @@
 
   <section id="examples">
     <div class="wrap">
-      <span class="section-tag">Section 4</span>
-      <h1 class="api-title">Examples, response &amp; pagination</h1>
+      <span class="section-tag">API 01 &middot; Data API</span>
+      <h1 class="api-title"><span class="num">1.6</span>Examples</h1>
 
-      <h3>Account search</h3>
+      <h3 id="ex-account-search"><span class="num">1.6.1</span>Account search</h3>
       <p class="h2sub">Fintech companies in the US with 50–500 employees that raised a Series A:</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1738,7 +1912,7 @@
   }'</pre>
       </div>
 
-      <h3>Contact search</h3>
+      <h3 id="ex-contact-search"><span class="num">1.6.2</span>Contact search</h3>
       <p class="h2sub">VPs and C-Suite in Information Technology at companies in California, capped at 5 contacts per
         account:</p>
       <div class="code-wrap">
@@ -1782,7 +1956,14 @@
   }'</pre>
       </div>
 
-      <h2><span class="num">4.1</span>Response</h2>
+    </div>
+  </section>
+
+  <section id="response">
+    <div class="wrap">
+      <span class="section-tag">API 01 &middot; Data API</span>
+      <h1 class="api-title" id="rs-response"><span class="num">1.7</span>Response</h1>
+
       <p class="h2sub">Returns a page of matching records:</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1842,7 +2023,7 @@
 
   <section id="enrich">
     <div class="wrap">
-      <span class="section-tag">API 02</span>
+      <span class="section-tag">API 02 &middot; Enrichment API</span>
       <h1 class="api-title">Enrich Contact Email &amp; Phone API</h1>
       <p class="api-lead">Reveal a contact's work <b>email</b> and/or <b>phone number</b> from their LinkedIn profile
         URL.</p>
@@ -1854,7 +2035,7 @@
       <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
           POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
 
-      <h2><span class="num">5.1</span>Authentication</h2>
+      <h2 id="en-authentication"><span class="num">2.1</span>Authentication</h2>
       <p class="h2sub">Every request must include these headers:</p>
       <div class="table-scroll">
         <table>
@@ -1879,7 +2060,7 @@
       <div class="note">Unlike <code>/sproutsdata</code>, this endpoint does <b>not</b> take an
         <code>X-Customer-ID</code> header.</div>
 
-      <h2><span class="num">5.2</span>Request body</h2>
+      <h2 id="en-request-body"><span class="num">2.2</span>Request body</h2>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
@@ -1947,7 +2128,7 @@
         <code>true</code> — both <code>false</code> is rejected with <span class="status s4">422</span>.
       </div>
 
-      <h3>Field name aliases</h3>
+      <h3 id="en-field-name-aliases">Field name aliases</h3>
       <p class="h2sub">Field names accept both <code>snake_case</code> and <code>camelCase</code>:</p>
       <div class="table-scroll">
         <table>
@@ -1978,7 +2159,7 @@
         </table>
       </div>
 
-      <h2><span class="num">5.3</span>Response</h2>
+      <h2 id="en-response"><span class="num">2.3</span>Response</h2>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
@@ -1998,8 +2179,8 @@
       <div class="note">A field you didn't request is always <code>null</code>. A requested field is <code>null</code>
         when no value was found — still a successful <span class="status s2">200</span>, not an error.</div>
 
-      <h2><span class="num">5.4</span>Examples</h2>
-      <h3>Reveal email only (default)</h3>
+      <h2 id="en-examples"><span class="num">2.4</span>Examples</h2>
+      <h3 id="en-reveal-email-only-default"><span class="num">2.4.1</span>Reveal email only (default)</h3>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2022,7 +2203,7 @@
     "linkedin_url": "https://www.linkedin.com/in/janedoe/"
   }'</pre>
       </div>
-      <h3>Reveal both email and phone, with a domain hint</h3>
+      <h3 id="en-reveal-both-email-and-phone-with-a-domain-hint"><span class="num">2.4.2</span>Reveal both email and phone, with a domain hint</h3>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2051,7 +2232,7 @@
     "domain": "company.com"
   }'</pre>
       </div>
-      <h3>Phone only</h3>
+      <h3 id="en-phone-only"><span class="num">2.4.3</span>Phone only</h3>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2081,6 +2262,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="site-foot">
     <div class="wrap">
       <div><img
@@ -2090,6 +2273,179 @@
       <div><a class="to-top" href="#top">Back to top &uarr;</a></div>
     </div>
   </footer>
+  <script>
+  /* ---------- sidebar: burger, jump-to search, scroll-spy ---------- */
+  (function () {
+    const body = document.body;
+    const burger = document.getElementById('burger');
+    const scrim = document.getElementById('scrim');
+    const closeNav = () => body.classList.remove('nav-open');
+    if (burger) burger.addEventListener('click', () => body.classList.toggle('nav-open'));
+    if (scrim) scrim.addEventListener('click', closeNav);
+
+    const sbnav = document.querySelector('.sbnav');
+    const links = [...document.querySelectorAll('.sbnav li a')];
+    links.forEach(a => a.addEventListener('click', () => {
+      jumpUntil = Date.now() + 900;
+      if (!sbnav.classList.contains('filtering')) revealFor(a);
+      if (window.innerWidth <= 1024) closeNav();
+    }));
+
+    /* keep an entry visible by scrolling the sidebar only — never the page */
+    const revealInSidebar = a => {
+      const r = a.getBoundingClientRect(), nr = sbnav.getBoundingClientRect();
+      if (r.top < nr.top + 40) sbnav.scrollTop -= (nr.top + 40 - r.top);
+      else if (r.bottom > nr.bottom - 40) sbnav.scrollTop += (r.bottom - (nr.bottom - 40));
+    };
+
+    /* while a jump is animating, the spy must not re-open a group it passes through */
+    let jumpUntil = 0;
+    const jumpTo = sel => {
+      jumpUntil = Date.now() + 900;
+      if (sel === '#top') { window.scrollTo({ top: 0, left: 0 }); return; }
+      const el = document.querySelector(sel);
+      if (el) el.scrollIntoView({ block: 'start' });
+    };
+
+    /* top level (Getting started / Data API / Enrichment API) — open by default, independent */
+    const groups = [...document.querySelectorAll('.sbnav .nav-group')];
+    const setOpen = (g, on) => {
+      g.classList.toggle('open', on);
+      const b = g.querySelector('.grp-label');
+      if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    const groupOf = el => el && el.closest('.nav-group');
+
+    groups.forEach(g => {
+      const btn = g.querySelector('.grp-label');
+      if (!btn) return;
+      btn.addEventListener('click', e => {
+        if (e.target.closest('.chev')) {          /* chevron only expands / collapses */
+          setOpen(g, !g.classList.contains('open'));
+          return;
+        }
+        setOpen(g, true);                         /* label jumps to the section */
+        subs.forEach(x => { if (g.contains(x)) setSubOpen(x, false); });
+        if (btn.dataset.target) jumpTo(btn.dataset.target);
+        if (window.innerWidth <= 1024) closeNav();
+      });
+    });
+
+    /* second level — a topic inside an API. Collapsed by default, one open at a time. */
+    const subs = [...document.querySelectorAll('.sbnav li.sub-group')];
+    const setSubOpen = (sg, on) => {
+      sg.classList.toggle('open', on);
+      const b = sg.querySelector('.sub-label');
+      if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    const subOf = el => el && el.closest('li.sub-group');
+    let suppressSub = null;   /* a topic the reader collapsed on purpose */
+
+    subs.forEach(sg => {
+      const btn = sg.querySelector('.sub-label');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        if (sg.classList.contains('open')) {        /* clicking the label collapses it */
+          setSubOpen(sg, false);
+          suppressSub = sg;                        /* and it stays collapsed while you read */
+          return;
+        }
+        suppressSub = null;
+        subs.forEach(x => { if (x !== sg) setSubOpen(x, false); });
+        setSubOpen(sg, true);
+        if (btn.dataset.target) jumpTo(btn.dataset.target);
+        if (window.innerWidth <= 1024) closeNav();
+      });
+    });
+
+    /* reveal the API and the topic that hold a given entry, leaving other APIs as they are */
+    const revealFor = a => {
+      setOpen(groupOf(a) || groups[0], true);
+      const sg = subOf(a);
+      if (sg && sg === suppressSub) return;
+      suppressSub = null;
+      subs.forEach(x => setSubOpen(x, x === sg));
+    };
+
+    /* default state: every API open, every topic inside them collapsed */
+    groups.forEach(g => setOpen(g, true));
+    subs.forEach(sg => setSubOpen(sg, false));
+    const fromHash = location.hash && document.querySelector(`.sbnav a[href="${location.hash}"]`);
+    if (fromHash) revealFor(fromHash);
+
+    /* jump-to search over the sidebar entries */
+    const search = document.getElementById('search');
+    const none = document.querySelector('.sb-none');
+    if (search) {
+      const items = links.map(a => ({ li: a.closest('li'), hay: (a.dataset.search || a.textContent).toLowerCase() }));
+      /* API and topic headers are searchable too, and match everything they contain */
+      const headings = [...document.querySelectorAll('.sbnav .grp-label, .sbnav .sub-label')].map(b => ({
+        hay: (b.dataset.search || b.textContent).toLowerCase(),
+        scope: b.closest('.nav-group, li.sub-group')
+      }));
+      const run = () => {
+        const q = search.value.trim().toLowerCase();
+        if (!q) {
+          sbnav.classList.remove('filtering');
+          items.forEach(i => i.li.classList.remove('miss'));
+          groups.forEach(g => g.classList.remove('empty'));
+          if (none) none.classList.remove('show');
+          subs.forEach(sg => sg.classList.remove('empty'));
+          const act = document.querySelector('.sbnav a.active');
+          if (act) revealFor(act); else subs.forEach(sg => setSubOpen(sg, false));
+          return;
+        }
+        sbnav.classList.add('filtering');
+        items.forEach(i => i.li.classList.toggle('miss', i.hay.indexOf(q) === -1));
+
+        /* a topic or API whose own name matches keeps everything under it */
+        headings.forEach(h => {
+          if (h.hay.indexOf(q) === -1) return;
+          h.scope.querySelectorAll('li').forEach(li => li.classList.remove('miss'));
+        });
+
+        subs.forEach(sg => sg.classList.toggle('empty', !sg.querySelector('li:not(.miss)')));
+        groups.forEach(g => g.classList.toggle('empty',
+          !g.querySelector('li:not(.miss):not(.sub-group)') && !g.querySelector('li.sub-group:not(.empty)')));
+        const hits = sbnav.querySelectorAll('li:not(.miss) > a').length;
+        if (none) none.classList.toggle('show', hits === 0);
+      };
+      search.addEventListener('input', run);
+      search.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { search.value = ''; run(); search.blur(); }
+        if (e.key === 'Enter') {
+          const first = document.querySelector('.sbnav li:not(.miss) a');
+          if (first) { first.click(); search.blur(); }
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+      });
+    }
+
+    /* highlight the entry for the section you are reading */
+    const map = new Map();
+    links.forEach(a => {
+      const href = a.getAttribute('href') || '';
+      if (!href.startsWith('#')) return;
+      const el = document.getElementById(href.slice(1));
+      if (el) map.set(el, a);
+    });
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const a = map.get(e.target);
+        if (!a) return;
+        links.forEach(l => l.classList.remove('active'));
+        a.classList.add('active');
+        if (!sbnav.classList.contains('filtering') && Date.now() > jumpUntil) revealFor(a);
+        revealInSidebar(a);
+      });
+    }, { rootMargin: '-12% 0px -80% 0px', threshold: 0 });
+    map.forEach((a, el) => spy.observe(el));
+  })();
+  </script>
+
   <script>
     function copyCode(btn) {
       const code = btn.getAttribute('data-code');

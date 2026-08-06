@@ -410,7 +410,8 @@ const spy=new IntersectionObserver((entries)=>{
       if(a){a.classList.add('active');
         const nav=document.querySelector('.sbnav');
         const r=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();
-        if(r.top<nr.top+40||r.bottom>nr.bottom-40)a.scrollIntoView({block:'nearest'});
+        if(r.top<nr.top+40)nav.scrollTop-=(nr.top+40-r.top);
+        else if(r.bottom>nr.bottom-40)nav.scrollTop+=(r.bottom-(nr.bottom-40));
       }
     }
   });
