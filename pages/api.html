@@ -2054,12 +2054,13 @@
               <td><code>X-Login-Email</code></td>
               <td>The login email of the account making the request.</td>
             </tr>
+            <tr>
+              <td><code>X-Customer-ID</code></td>
+              <td>Your customer ID.</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <div class="note">Unlike <code>/sproutsdata</code>, this endpoint does <b>not</b> take an
-        <code>X-Customer-ID</code> header.</div>
-
       <h2 id="en-request-body"><span class="num">2.2</span>Request body</h2>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -2188,6 +2189,7 @@
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
   -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -H &quot;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&quot; \
   -d &#x27;{
     &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;
   }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2199,6 +2201,7 @@
   -H "Content-Type: application/json" \
   -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
   -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -H "X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;" \
   -d '{
     "linkedin_url": "https://www.linkedin.com/in/janedoe/"
   }'</pre>
@@ -2211,6 +2214,7 @@
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
   -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -H &quot;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&quot; \
   -d &#x27;{
     &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
     &quot;enrich_email&quot;: true,
@@ -2225,6 +2229,7 @@
   -H "Content-Type: application/json" \
   -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
   -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -H "X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;" \
   -d '{
     "linkedin_url": "https://www.linkedin.com/in/janedoe/",
     "enrich_email": true,
@@ -2240,6 +2245,7 @@
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&quot; \
   -H &quot;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&quot; \
+  -H &quot;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&quot; \
   -d &#x27;{
     &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
     &quot;enrich_email&quot;: false,
@@ -2253,6 +2259,7 @@
   -H "Content-Type: application/json" \
   -H "X-API-SECRET: &lt;YOUR_API_SECRET&gt;" \
   -H "X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;" \
+  -H "X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;" \
   -d '{
     "linkedin_url": "https://www.linkedin.com/in/janedoe/",
     "enrich_email": false,
