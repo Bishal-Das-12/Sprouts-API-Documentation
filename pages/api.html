@@ -1051,10 +1051,13 @@
           <li class="sub"><a href="#cf-job_title" data-search="job_title job title job title 3.3 1.5.4"><span class="n">1.5.4</span>Job Title</a></li>
           <li class="sub"><a href="#cf-department" data-search="department department department 3.4 1.5.5"><span class="n">1.5.5</span>Department</a></li>
           <li class="sub"><a href="#cf-seniority" data-search="seniority seniority seniority 3.5 1.5.6"><span class="n">1.5.6</span>Seniority</a></li>
-          <li class="sub"><a href="#cf-designation" data-search="designation designation designation 3.6 1.5.7"><span class="n">1.5.7</span>Designation</a></li>
-          <li class="sub"><a href="#cf-position_start_date" data-search="position_start_date position start date position start date 3.7 1.5.8"><span class="n">1.5.8</span>Position Start Date</a></li>
-          <li class="sub"><a href="#cf-recent_job_change_days" data-search="recent_job_change_days recently changed jobs recent job change days 3.8 1.5.9"><span class="n">1.5.9</span>Recent Job Change Days</a></li>
-          <li class="sub"><a href="#cf-past_company" data-search="past_company past company / role past company 3.9 1.5.10"><span class="n">1.5.10</span>Past Company</a></li>
+          <li class="sub"><a href="#cf-governance_level" data-search="governance_level governance level founder co founder owner board member advisor investor partner none 1.5.7"><span class="n">1.5.7</span>Governance Level</a></li>
+          <li class="sub"><a href="#cf-employment_type" data-search="employment_type employment type contractor freelancer part time full time consultant external 1.5.8"><span class="n">1.5.8</span>Employment Type</a></li>
+          <li class="sub"><a href="#cf-has_csuite_access" data-search="has_csuite_access c-suite access csuite access boolean true false 1.5.9"><span class="n">1.5.9</span>C-Suite Access</a></li>
+          <li class="sub"><a href="#cf-designation" data-search="designation designation designation 3.6 1.5.10"><span class="n">1.5.10</span>Designation</a></li>
+          <li class="sub"><a href="#cf-position_start_date" data-search="position_start_date position start date position start date 3.7 1.5.11"><span class="n">1.5.11</span>Position Start Date</a></li>
+          <li class="sub"><a href="#cf-recent_job_change_days" data-search="recent_job_change_days recently changed jobs recent job change days 3.8 1.5.12"><span class="n">1.5.12</span>Recent Job Change Days</a></li>
+          <li class="sub"><a href="#cf-past_company" data-search="past_company past company / role past company 3.9 1.5.13"><span class="n">1.5.13</span>Past Company</a></li>
         </ul>
       </li>
       <li class="sub-group">
@@ -1754,43 +1757,103 @@
       </div>
       <div class="errblock">
         <h3 id="cf-department"><span class="num">1.5.5</span><code>department</code> — Department</h3>
-        <p class="h2sub">Recognized department name, e.g. <code>Finance</code>, <code>Marketing</code>,
-          <code>Sales</code>, <code>Human Resources</code>, <code>Information Technology</code>,
-          <code>Operations</code>, <code>Legal</code>. (For engineering/technical roles, use
-          <code>Information Technology</code>.)</p>
+        <p class="h2sub">Accepts a top-level department <b>or</b> a sub-department &mdash; 22 top-level
+          departments and 225 sub-departments in all. A top-level value matches everyone in its sub-departments, so
+          <code>Engineering / Software</code> alone covers <code>Backend Development</code>,
+          <code>QA / Test / Quality Engineering</code> and the rest. Examples: <code>Finance</code>,
+          <code>Marketing</code>, <code>Sales</code>, <code>Human Resources / People</code>,
+          <code>IT &amp; Infrastructure</code>, <code>Operations</code>, <code>Legal, Risk &amp; Compliance</code>.
+          See the <a href="/pages/taxonomy.html#department">filter taxonomy</a> for every accepted value; anything
+          else returns a <code>422</code> naming the valid values.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
             <button class="copy-btn"
-              data-code="{ &quot;department&quot;: [&quot;Finance&quot;, &quot;Marketing&quot;] }"
+              data-code="{ &quot;department&quot;: [&quot;Finance&quot;, &quot;Engineering / Software&quot;, &quot;Demand Generation / Growth&quot;] }"
               onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="9" y="9" width="13" height="13" rx="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg> Copy</button>
           </div>
-          <pre>{ "department": ["Finance", "Marketing"] }</pre>
+          <pre>{ "department": ["Finance", "Engineering / Software", "Demand Generation / Growth"] }</pre>
         </div>
       </div>
       <div class="errblock">
         <h3 id="cf-seniority"><span class="num">1.5.6</span><code>seniority</code> — Seniority</h3>
-        <p class="h2sub">Ranked (high → low): <code>C Suite</code>, <code>President</code>, <code>Founder</code>,
-          <code>VP</code>, <code>Head</code>, <code>Director</code>, <code>Partner</code>, <code>Owner</code>,
-          <code>Manager</code>, <code>Consultant</code>, <code>Advisor</code>, <code>Senior</code>, <code>Entry</code>,
-          <code>Intern</code>.</p>
+        <p class="h2sub">Seven values, ranked (high → low): <code>C-Suite</code>, <code>VP</code>,
+          <code>Director / Head</code>, <code>Manager</code>, <code>IC</code>, <code>Entry</code>,
+          <code>In Training</code>. Note the hyphen in <code>C-Suite</code>. <code>Founder</code>,
+          <code>Owner</code> and <code>Partner</code> are no longer seniority values &mdash; use
+          <code><a href="#cf-governance_level">governance_level</a></code> instead. Any other value returns a
+          <code>422</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                   class="y"></span><span class="g"></span></span> JSON</span>
-            <button class="copy-btn" data-code="{ &quot;seniority&quot;: [&quot;C Suite&quot;, &quot;VP&quot;] }"
+            <button class="copy-btn" data-code="{ &quot;seniority&quot;: [&quot;C-Suite&quot;, &quot;VP&quot;] }"
               onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="9" y="9" width="13" height="13" rx="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg> Copy</button>
           </div>
-          <pre>{ "seniority": ["C Suite", "VP"] }</pre>
+          <pre>{ "seniority": ["C-Suite", "VP"] }</pre>
         </div>
       </div>
       <div class="errblock">
-        <h3 id="cf-designation"><span class="num">1.5.7</span><code>designation</code> — Designation</h3>
+        <h3 id="cf-governance_level"><span class="num">1.5.7</span><code>governance_level</code> — Governance level</h3>
+        <p class="h2sub">The person's ownership or governance role: <code>Founder</code>, <code>Co Founder</code>,
+          <code>Owner</code>, <code>Board Member</code>, <code>Advisor</code>, <code>Investor</code>,
+          <code>Partner</code>, <code>None</code>. This is separate from <code>seniority</code>, not an extra
+          seniority value. Filters are ANDed, so pairing it with <code>seniority</code> narrows to people who are
+          both &mdash; send it on its own to match every founder regardless of title.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;governance_level&quot;: [&quot;Founder&quot;, &quot;Co Founder&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "governance_level": ["Founder", "Co Founder"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3 id="cf-employment_type"><span class="num">1.5.8</span><code>employment_type</code> — Employment type</h3>
+        <p class="h2sub">How the person is engaged by the company: <code>Consultant (External)</code>,
+          <code>Contractor</code>, <code>Freelancer</code>, <code>Part Time</code>, <code>Full Time</code>.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;employment_type&quot;: [&quot;Contractor&quot;] }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "employment_type": ["Contractor"] }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3 id="cf-has_csuite_access"><span class="num">1.5.9</span><code>has_csuite_access</code> — C-suite access</h3>
+        <p class="h2sub">Whether the person has direct access to the C-suite. Takes a boolean
+          (<code>true</code> / <code>false</code>), not a list.</p>
+        <div class="code-wrap">
+          <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                  class="y"></span><span class="g"></span></span> JSON</span>
+            <button class="copy-btn"
+              data-code="{ &quot;has_csuite_access&quot;: true }"
+              onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg> Copy</button>
+          </div>
+          <pre>{ "has_csuite_access": true }</pre>
+        </div>
+      </div>
+      <div class="errblock">
+        <h3 id="cf-designation"><span class="num">1.5.10</span><code>designation</code> — Designation</h3>
         <p class="h2sub">A more specific designation than seniority.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1806,7 +1869,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3 id="cf-position_start_date"><span class="num">1.5.8</span><code>position_start_date</code> — Position start date</h3>
+        <h3 id="cf-position_start_date"><span class="num">1.5.11</span><code>position_start_date</code> — Position start date</h3>
         <p class="h2sub">When the person started their current role. Dates are <code>YYYY-MM-DD</code>.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1822,7 +1885,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3 id="cf-recent_job_change_days"><span class="num">1.5.9</span><code>recent_job_change_days</code> — Recently changed jobs</h3>
+        <h3 id="cf-recent_job_change_days"><span class="num">1.5.12</span><code>recent_job_change_days</code> — Recently changed jobs</h3>
         <p class="h2sub">People who changed jobs within the last N days.</p>
         <div class="code-wrap">
           <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1837,7 +1900,7 @@
         </div>
       </div>
       <div class="errblock">
-        <h3 id="cf-past_company"><span class="num">1.5.10</span><code>past_company</code> — Past company / role</h3>
+        <h3 id="cf-past_company"><span class="num">1.5.13</span><code>past_company</code> — Past company / role</h3>
         <p class="h2sub">Filter by a person's previous company, title, and/or how recently they left
           (<code>left_within_days</code>, in days). All sub-fields optional.</p>
         <div class="code-wrap">
@@ -1913,7 +1976,7 @@
       </div>
 
       <h3 id="ex-contact-search"><span class="num">1.6.2</span>Contact search</h3>
-      <p class="h2sub">VPs and C-Suite in Information Technology at companies in California, capped at 5 contacts per
+      <p class="h2sub">VPs and C-Suite in IT &amp; Infrastructure at companies in California, capped at 5 contacts per
         account:</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
@@ -1929,8 +1992,8 @@
     &quot;page_size&quot;: 25,
     &quot;contacts_per_account&quot;: 5,
     &quot;filters&quot;: {
-      &quot;department&quot;: [&quot;Information Technology&quot;],
-      &quot;seniority&quot;: [&quot;C Suite&quot;, &quot;VP&quot;],
+      &quot;department&quot;: [&quot;IT &amp; Infrastructure&quot;],
+      &quot;seniority&quot;: [&quot;C-Suite&quot;, &quot;VP&quot;],
       &quot;location&quot;: [&quot;California::state&quot;]
     }
   }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1949,8 +2012,8 @@
     "page_size": 25,
     "contacts_per_account": 5,
     "filters": {
-      "department": ["Information Technology"],
-      "seniority": ["C Suite", "VP"],
+      "department": ["IT &amp; Infrastructure"],
+      "seniority": ["C-Suite", "VP"],
       "location": ["California::state"]
     }
   }'</pre>

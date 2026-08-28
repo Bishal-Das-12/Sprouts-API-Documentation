@@ -369,6 +369,7 @@ ul.clean { margin:10px 0; padding-left:20px; } ul.clean li { margin:6px 0; }
           <li class="sub"><a href="#va-request-validation-errors" data-search="3.2.1 request validation errors 422 unknown filter page_size upstream"><span class="n">3.2.1</span>Request validation errors</a></li>
           <li class="sub"><a href="#va-request-shape-validation" data-search="3.2.2 request-shape validation array form 422 missing header field required literal_error"><span class="n">3.2.2</span>Request-shape validation (array form)</a></li>
           <li class="sub"><a href="#va-search-type-errors" data-search="3.2.3 search-type errors account_type contact_type 422 net_new saved value_error literal_error request_type"><span class="n">3.2.3</span>Search-type errors (account_type &amp; contact_type)</a></li>
+          <li class="sub"><a href="#va-taxonomy-value-errors" data-search="3.2.4 taxonomy value errors department seniority governance_level employment_type has_csuite_access 422 invalid value valid values renamed"><span class="n">3.2.4</span>Taxonomy value errors</a></li>
         </ul>
       </li>
       <li class="sub-group">
@@ -592,6 +593,7 @@ ul.clean { margin:10px 0; padding-left:20px; } ul.clean li { margin:6px 0; }
       <tr><td>Incomplete <code>funding</code> filter</td><td>'funding' needs at least one of stages/total_funding/last_funding_date</td></tr>
       <tr><td>Wrong scope key for <code>keywords</code></td><td>'keywords' needs exactly one of 'includes', 'includeAll' or 'excludes'</td></tr>
       <tr><td><code>page_size</code> out of range</td><td>page_size must be between 1 and 100.</td></tr>
+      <tr><td>Value outside a filter's taxonomy</td><td>Invalid value 'Information Technology' for 'department'. Valid values are: &hellip;</td></tr>
       <tr><td>Parameters rejected upstream</td><td>Upstream data service rejected the request parameters.</td></tr>
     </tbody>
   </table></div>
@@ -806,6 +808,51 @@ ul.clean { margin:10px 0; padding-left:20px; } ul.clean li { margin:6px 0; }
     <code>"Saved"</code> and <code>" saved "</code> are all normalised to <code>NET_NEW</code> /
     <code>SAVED</code>. Only the value is case-insensitive &mdash; <code>request_type</code> must be
     exactly <code>"Account"</code> or <code>"Contact"</code>.
+  </div>
+  </div>
+
+  <!-- ===== 3.2.4 TAXONOMY VALUE ERRORS ===== -->
+  <div class="errblock">
+  <h2 id="va-taxonomy-value-errors"><span class="num">3.2.4</span>Taxonomy value errors (<code>department</code>, <code>seniority</code> &amp; friends)</h2>
+  <p class="h2sub">Filters backed by a fixed list of values are validated against that list. A value outside it returns <span class="status s4">422</span> whose <code>detail</code> names the offending value and the accepted ones. Browse every accepted value in the <a href="/pages/taxonomy.html">filter taxonomy</a>.</p>
+  <div class="table-scroll"><table class="avoid-break">
+    <thead><tr><th style="width:24%">Filter</th><th style="width:30%">Accepts</th><th>Rejected example</th></tr></thead>
+    <tbody>
+      <tr><td><code>department</code></td><td>22 top-level departments and 225 sub-departments</td><td><code>"Information Technology"</code> &mdash; renamed to <code>"IT &amp; Infrastructure"</code></td></tr>
+      <tr><td><code>seniority</code></td><td><code>C-Suite</code>, <code>VP</code>, <code>Director / Head</code>, <code>Manager</code>, <code>IC</code>, <code>Entry</code>, <code>In Training</code></td><td><code>"C Suite"</code> &mdash; the hyphen is required</td></tr>
+      <tr><td><code>governance_level</code></td><td><code>Founder</code>, <code>Co Founder</code>, <code>Owner</code>, <code>Board Member</code>, <code>Advisor</code>, <code>Investor</code>, <code>Partner</code>, <code>None</code></td><td><code>"Cofounder"</code> &mdash; use <code>"Co Founder"</code></td></tr>
+      <tr><td><code>employment_type</code></td><td><code>Consultant (External)</code>, <code>Contractor</code>, <code>Freelancer</code>, <code>Part Time</code>, <code>Full Time</code></td><td><code>"Full-Time"</code> &mdash; no hyphen</td></tr>
+      <tr><td><code>has_csuite_access</code></td><td>a boolean &mdash; <code>true</code> or <code>false</code></td><td><code>["true"]</code> &mdash; not a list, not a string</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="code-wrap avoid-break">
+    <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span> JSON &middot; status 422</span><button class="copy-btn" data-code="// a department that no longer exists
+{ &quot;detail&quot;: &quot;Invalid value &#x27;Information Technology&#x27; for &#x27;department&#x27;. Valid values are: General Management, Sales, Marketing, ...&quot; }
+
+// a seniority value dropped in taxonomy v2
+{ &quot;detail&quot;: &quot;Invalid value &#x27;Founder&#x27; for &#x27;seniority&#x27;. Valid values are: C-Suite, VP, Director / Head, Manager, IC, Entry, In Training&quot; }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button></div>
+<pre><span class="c-cmt">// a department that no longer exists</span>
+<span class="c-punct">{</span> <span class="c-key">"detail"</span><span class="c-punct">:</span> <span class="c-str">"Invalid value 'Information Technology' for 'department'. Valid values are: General Management, Sales, Marketing, ..."</span> <span class="c-punct">}</span>
+
+<span class="c-cmt">// a seniority value dropped in taxonomy v2</span>
+<span class="c-punct">{</span> <span class="c-key">"detail"</span><span class="c-punct">:</span> <span class="c-str">"Invalid value 'Founder' for 'seniority'. Valid values are: C-Suite, VP, Director / Head, Manager, IC, Entry, In Training"</span> <span class="c-punct">}</span></pre>
+  </div>
+
+  <div class="warn">
+    <b>Changed in taxonomy v2: an invalid value is an error, not an empty result.</b> A value outside the
+    list used to return <span class="status s2">200</span> with zero records, so a stale or misspelled
+    value looked like &ldquo;no matches&rdquo;. It now returns <span class="status s4">422</span> naming the
+    valid values. If a previously working request starts failing, the value was almost certainly renamed
+    &mdash; <code>Information Technology</code> &rarr; <code>IT &amp; Infrastructure</code>,
+    <code>C Suite</code> &rarr; <code>C-Suite</code>, <code>Senior</code> &rarr; <code>IC</code>,
+    <code>Intern</code> &rarr; <code>In Training</code>.
+  </div>
+  <div class="note">
+    <b>Founder, Owner and Partner moved off <code>seniority</code>.</b> They are now
+    <code>governance_level</code> values. Filters are ANDed, so sending
+    <code>seniority: ["C-Suite"]</code> together with <code>governance_level: ["Founder"]</code> matches
+    only people who are both &mdash; send the governance filter on its own to match every founder.
   </div>
   </div>
 </div></section>
