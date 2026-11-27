@@ -53,43 +53,50 @@
   }
 
   /* ---------- nav tools: search hint + theme toggle ---------- */
+  /* The buttons live in each page's HTML so the nav looks identical on every
+     page from the first paint; this only wires them up. */
   function buildNavTools() {
     var nav = document.querySelector('.nav');
-    if (!nav || nav.querySelector('.nav-tools')) return;
-    var tools = document.createElement('div');
-    tools.className = 'nav-tools';
-
-    var search = document.getElementById('search');
-    if (search) {
-      var hint = document.createElement('button');
-      hint.type = 'button'; hint.className = 'kbd-hint';
-      hint.setAttribute('aria-label', 'Search this page');
-      hint.innerHTML = ICON.search + 'Search <kbd>' + (isMac ? '⌘' : 'Ctrl') + '</kbd><kbd>K</kbd>';
-      hint.addEventListener('click', focusSearch);
-      tools.appendChild(hint);
+    if (!nav) return;
+    var tools = nav.querySelector('.nav-tools');
+    if (!tools) {                                   /* fallback for a page without the markup */
+      tools = document.createElement('div');
+      tools.className = 'nav-tools';
+      tools.innerHTML = '<button type="button" class="kbd-hint" aria-label="Search the docs">' + ICON.search +
+        'Search <kbd class="kbd-mod">⌘</kbd><kbd>K</kbd></button>' +
+        '<button type="button" class="theme-toggle" aria-label="Toggle dark theme">' + ICON.moon + ICON.sun + '</button>';
+      nav.appendChild(tools);
     }
+    if (!isMac) Array.prototype.forEach.call(tools.querySelectorAll('.kbd-mod'), function (k) { k.textContent = 'Ctrl'; });
 
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'theme-toggle';
-    btn.innerHTML = ICON.moon + ICON.sun;
-    btn.addEventListener('click', function () {
+    var hint = tools.querySelector('.kbd-hint');
+    if (hint) hint.addEventListener('click', focusSearch);
+
+    var btn = tools.querySelector('.theme-toggle');
+    if (btn) btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       store(next); setTheme(next);
     });
-    tools.appendChild(btn);
-    nav.appendChild(tools);
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+    /* arriving from another page's Search button: focus this page's search */
+    if (/[?&]search=1\b/.test(location.search) && document.getElementById('search')) {
+      var url = new URL(location.href); url.searchParams.delete('search');
+      history.replaceState(null, '', url);
+      focusSearch();
+    }
   }
 
   function focusSearch() {
     var s = document.getElementById('search');
-    if (!s) return;
+    /* pages without a search box (Home) send you to the API docs search */
+    if (!s) { location.href = '/pages/api.html?search=1'; return; }
     if (window.innerWidth <= 1024) document.body.classList.add('nav-open');
     setTimeout(function () { s.focus(); s.select(); }, window.innerWidth <= 1024 ? 260 : 0);
   }
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
-      if (document.getElementById('search')) { e.preventDefault(); focusSearch(); }
+      e.preventDefault(); focusSearch();
     }
   });
 
