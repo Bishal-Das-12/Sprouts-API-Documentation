@@ -977,10 +977,32 @@
     .meta-grid b {
       color: var(--ink);
     }
+
+    /* ---------- API VERSION TABS ---------- */
+    body[data-version="v1"] [data-ver="v2"],
+    body[data-version="v2"] [data-ver="v1"] { display: none !important; }
+    .ver-switch{display:inline-flex;gap:2px;padding:3px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;flex:none}
+    .ver-switch button{font:inherit;font-size:12.5px;font-weight:700;line-height:1;padding:7px 14px;border:0;border-radius:999px;
+      background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .ver-switch button:hover{color:var(--brand-dark)}
+    .ver-switch button[aria-pressed="true"]{background:var(--bg);color:var(--brand-dark);box-shadow:0 1px 2px rgba(14,23,38,.14)}
+    .ver-switch button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+    .ver-switch .new{font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--brand);color:#fff;border-radius:4px;padding:3px 5px}
+    .sb-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .hero .ver-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .hero .ver-row .cover-eyebrow{margin-bottom:0}
   </style>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F17" media="(prefers-color-scheme: dark)">
+<script>(function(){var t;try{t=localStorage.getItem('sprouts-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/theme.css">
+<script src="/assets/theme.js" defer></script>
 </head>
 
-<body>
+<body data-version="v2">
   <nav class="nav">
     <button class="burger" id="burger" aria-label="Open section navigation">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1000,18 +1022,19 @@
   <aside class="sidebar">
     <div class="sb-head">
       <div class="kicker">On this page</div>
+      <div class="ver-switch" role="group" aria-label="API version"><button type="button" data-set-version="v1" aria-pressed="false">v1</button><button type="button" data-set-version="v2" aria-pressed="true">v2<span class="new">New</span></button></div>
     </div>
     <div class="search">
       <input id="search" type="search" placeholder="Search endpoints &amp; filters&hellip;  ( / )" autocomplete="off"
         spellcheck="false" aria-label="Search endpoints and filters">
     </div>
     <nav class="sbnav" aria-label="Page sections">
-    <div class="nav-group">
+    <div class="nav-group" data-ver="v1">
       <button class="grp-label" type="button" aria-expanded="false" data-target="#top" data-search="getting started overview introduction conventions headers placeholders json https post"><span class="gl">Getting started</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
       <li><a href="#overview" data-search="conventions conventions headers json https post placeholders api secret login email customer id">Conventions</a></li>
     </ul></div>
-    <div class="nav-group">
+    <div class="nav-group" data-ver="v1">
       <button class="grp-label" type="button" aria-expanded="false" data-target="#data" data-search="api 1 data api sproutsdata search accounts companies contacts people filters"><span class="gn">1</span><span class="gl">Data API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
       <li><a href="#d-authentication" data-search="authentication authentication headers x-api-secret x-login-email x-customer-id 401 authentication 1.1"><span class="n">1.1</span>Authentication</a></li>
@@ -1069,7 +1092,7 @@
       </li>
       <li><a href="#response" data-search="response 1.7"><span class="n">1.7</span>Response</a></li>
     </ul></div>
-    <div class="nav-group">
+    <div class="nav-group" data-ver="v1">
       <button class="grp-label" type="button" aria-expanded="false" data-target="#enrich" data-search="api 2 enrichment api enrich-contact-email reveal email phone linkedin"><span class="gn">2</span><span class="gl">Enrichment API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
       <li><a href="#en-authentication" data-search="authentication enrichment authentication headers api secret authentication 6.1 2.1"><span class="n">2.1</span>Authentication</a></li>
@@ -1084,16 +1107,39 @@
         </ul>
       </li>
     </ul></div>
+    <div class="nav-group" data-ver="v2">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#top" data-search="getting started v2 overview conventions what's new changes from v1"><span class="gl">Getting started (v2)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#v2-overview" data-search="conventions v2 base url data.sprouts.ai headers">Conventions</a></li>
+      <li><a href="#v2-whats-new" data-search="what's new changes from v1 differences migration">What's new in v2</a></li>
+    </ul></div>
+    <div class="nav-group" data-ver="v2">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-search" data-search="api 1 free search api sproutsdata v2 accounts contacts"><span class="gn">1</span><span class="gl">Free Search API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#v2-s-authentication" data-search="authentication headers x-api-secret x-login-email x-customer-id 1.1"><span class="n">1.1</span>Authentication</a></li>
+      <li><a href="#v2-s-request-body" data-search="request body request_type page page_size contact_type account_type net_new filters 1.2"><span class="n">1.2</span>Request body</a></li>
+      <li><a href="#v2-s-response" data-search="response fields contact account limited first_name last_name job_title linkedin_url country 1.3"><span class="n">1.3</span>Response fields</a></li>
+      <li><a href="#v2-s-examples" data-search="examples curl contact search account search 1.4"><span class="n">1.4</span>Examples</a></li>
+    </ul></div>
+    <div class="nav-group" data-ver="v2">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-enrich" data-search="api 2 enrich api paid credits v2 account contact domains linkedin email phone"><span class="gn">2</span><span class="gl">Enrich API (Paid)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#v2-e-authentication" data-search="authentication headers 2.1"><span class="n">2.1</span>Authentication</a></li>
+      <li><a href="#v2-e-account" data-search="account enrich domains linkedin_url bulk 10 2.2"><span class="n">2.2</span>Account enrich</a></li>
+      <li><a href="#v2-e-contact" data-search="contact enrich linkedin_url enrich_phone enrich_email 2.3"><span class="n">2.3</span>Contact enrich</a></li>
+      <li><a href="#v2-e-credits" data-search="credits credit deduction pricing search contact search account phone email utility enrichment vendor 2.4"><span class="n">2.4</span>Credits</a></li>
+      <li><a href="#v2-e-examples" data-search="examples curl contact enrich account enrich domains linkedin 2.5"><span class="n">2.5</span>Examples</a></li>
+    </ul></div>
       <div class="sb-none">No section matches that term.</div>
     </nav>
   </aside>
   <div class="scrim" id="scrim"></div>
 
   <main class="main" id="top">
-  <header class="hero">
+  <header class="hero" data-ver="v1">
     <div class="cover-mid">
-      <span class="cover-eyebrow">API Reference</span>
-      <h1 class="cover-title">Sprouts <span class="accent">Data &amp; Enrichment</span><br>API Documentation</h1>
+      <div class="ver-row"><span class="cover-eyebrow">API Reference &middot; v1</span><div class="ver-switch" role="group" aria-label="API version"><button type="button" data-set-version="v1" aria-pressed="false">v1</button><button type="button" data-set-version="v2" aria-pressed="true">v2<span class="new">New</span></button></div></div>
+      <h1 class="cover-title">Sprouts <span class="accent">Data &amp; Enrichment v1</span><br>API Documentation</h1>
       <p class="cover-sub">Search Sprouts' company &amp; people database and reveal verified contact
         information. Two REST endpoints, one consistent authentication model, and copy-ready
         <code>cURL</code> + JSON examples throughout.
@@ -1120,7 +1166,36 @@
     </div>
   </header>
 
-  <section id="overview">
+  <header class="hero" data-ver="v2">
+    <div class="cover-mid">
+      <div class="ver-row"><span class="cover-eyebrow">API Reference &middot; v2</span><div class="ver-switch" role="group" aria-label="API version"><button type="button" data-set-version="v1" aria-pressed="false">v1</button><button type="button" data-set-version="v2" aria-pressed="true">v2<span class="new">New</span></button></div></div>
+      <h1 class="cover-title">Sprouts <span class="accent">Data &amp; Enrichment v2</span><br>API Documentation</h1>
+      <p class="cover-sub">Search Sprouts' company &amp; people database for free, then enrich the accounts and
+        contacts you want with paid, credit-based calls. Same header authentication as v1, a new base URL, and
+        copy-ready <code>cURL</code> examples throughout.
+      </p>
+      <div class="cover-cards">
+        <div class="cover-card">
+          <div class="cc-tag">API 01 &middot; Free</div>
+          <div class="cc-name">Free Search API</div>
+          <div class="cc-desc">Search accounts and contacts. Returns a limited set of fields per record at no credit cost.</div>
+        </div>
+        <div class="cover-card">
+          <div class="cc-tag">API 02 &middot; Paid</div>
+          <div class="cc-name">Enrich API</div>
+          <div class="cc-desc">Enrich accounts by domain or LinkedIn URL, and contacts by LinkedIn URL with email and phone.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div><b>Base URL</b> &nbsp; https://data.sprouts.ai/api/v2<br><b>Protocol</b> &nbsp; HTTPS &middot; JSON over
+        POST</div>
+      <div class="r"><b>sprouts.ai</b><br>Version 2.0</div>
+    </div>
+  </header>
+
+  <section id="overview" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">Getting started</span>
       <h1 class="api-title">Conventions</h1>
@@ -1144,7 +1219,7 @@
     </div>
   </section>
 
-  <section id="data">
+  <section id="data" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title">Sprouts Data API</h1>
@@ -1323,7 +1398,7 @@
     </div>
   </section>
 
-  <section id="account-filters">
+  <section id="account-filters" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title"><span class="num">1.4</span>Account filters</h1>
@@ -1685,7 +1760,7 @@
     </div>
   </section>
 
-  <section id="contact-filters">
+  <section id="contact-filters" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title"><span class="num">1.5</span>Contact filters</h1>
@@ -1927,7 +2002,7 @@
     </div>
   </section>
 
-  <section id="examples">
+  <section id="examples" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title"><span class="num">1.6</span>Examples</h1>
@@ -2022,7 +2097,7 @@
     </div>
   </section>
 
-  <section id="response">
+  <section id="response" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 01 &middot; Data API</span>
       <h1 class="api-title" id="rs-response"><span class="num">1.7</span>Response</h1>
@@ -2084,7 +2159,7 @@
     </div>
   </section>
 
-  <section id="enrich">
+  <section id="enrich" data-ver="v1">
     <div class="wrap">
       <span class="section-tag">API 02 &middot; Enrichment API</span>
       <h1 class="api-title">Enrich Contact Email &amp; Phone API</h1>
@@ -2332,6 +2407,476 @@
     </div>
   </section>
 
+
+  <section id="v2-overview" data-ver="v2">
+    <div class="wrap">
+      <span class="section-tag">Getting started &middot; v2</span>
+      <h1 class="api-title">Conventions</h1>
+      <p class="api-lead">Both v2 APIs are JSON-over-HTTPS, use <code>POST</code>, and authenticate with the same
+        three request headers as v1. Replace the placeholders <code>&lt;YOUR_API_SECRET&gt;</code>,
+        <code>&lt;YOUR_LOGIN_EMAIL&gt;</code>, and <code>&lt;YOUR_CUSTOMER_ID&gt;</code> with your own credentials.
+      </p>
+      <div class="toc">
+        <div class="toc-title">In this document</div>
+        <ol>
+          <li>Free Search API <span class="sub">Search accounts &amp; contacts, limited fields</span></li>
+          <li>Enrich API (Paid) <span class="sub">Enrich accounts &amp; contacts, credit-based</span></li>
+        </ol>
+      </div>
+
+      <h2 id="v2-whats-new">What's new in v2</h2>
+      <p class="h2sub">If you're already on v1, these are the changes to plan for:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:22%"></th><th>v1</th><th>v2</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Base URL</td><td><code>https://ml.sprouts.ai/utility</code></td><td><code>https://data.sprouts.ai/api/v2</code></td></tr>
+            <tr><td>Search endpoint</td><td><code>/sproutsdata</code></td><td><code>/sproutsdata</code> &mdash; free, returns a limited set of fields</td></tr>
+            <tr><td>Enrich endpoint</td><td><code>/enrich-contact-email</code> &mdash; contacts only</td><td><code>/sproutsdata/enrich</code> &mdash; accounts and contacts, paid</td></tr>
+            <tr><td><code>request_type</code> values</td><td><code>"Account"</code> / <code>"Contact"</code></td><td><code>"account"</code> / <code>"contact"</code></td></tr>
+            <tr><td>Billing</td><td>&mdash;</td><td>Search is free; each Enrich call deducts credits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>v1 is still documented.</b> Switch to the <b>v1</b> tab at the top of the sidebar for the
+        v1 endpoints and the full filter reference.</div>
+    </div>
+  </section>
+
+  <section id="v2-search" data-ver="v2">
+    <div class="wrap">
+      <span class="section-tag">API 01 &middot; Free Search API</span>
+      <h1 class="api-title">Free Search API</h1>
+      <p class="api-lead">Search Sprouts' database for <b>accounts</b> (companies) and <b>contacts</b> (people) at no
+        credit cost. One endpoint serves both &mdash; switch with <code>request_type</code>. Results carry a limited
+        set of fields; use the <a href="#v2-enrich">Enrich API</a> for the full record.</p>
+      <div class="endpoint-bar">
+        <div class="method">POST</div>
+        <div class="path"><span class="base">https://data.sprouts.ai/api/v2</span><span class="ep">/sproutsdata</span></div>
+      </div>
+      <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
+          POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
+
+      <h2 id="v2-s-authentication"><span class="num">1.1</span>Authentication</h2>
+      <p class="h2sub">Every request must include these headers (same as v1):</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:26%">Header</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>X-API-SECRET</code></td><td>Your API secret.</td></tr>
+            <tr><td><code>X-Login-Email</code></td><td>The login email of the account making the request.</td></tr>
+            <tr><td><code>X-Customer-ID</code></td><td>Your customer ID.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="v2-s-request-body"><span class="num">1.2</span>Request body</h2>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;request_type&quot;: &quot;contact&quot;,   // &quot;contact&quot; or &quot;account&quot;
+  &quot;page&quot;: 1,
+  &quot;page_size&quot;: 10,
+  &quot;contact_type&quot;: &quot;NET_NEW&quot;,   // contact search
+  &quot;filters&quot;: {
+    &quot;company&quot;: [&quot;slack.com&quot;]
+  }
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "request_type": "contact",   // "contact" or "account"
+  "page": 1,
+  "page_size": 10,
+  "contact_type": "NET_NEW",   // contact search
+  "filters": {
+    "company": ["slack.com"]
+  }
+}</pre>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"contact"</code> or <code>"account"</code>.</td></tr>
+            <tr><td><code>page</code></td><td>integer</td><td><span class="req-no">no</span></td><td>1-indexed page number.</td></tr>
+            <tr><td><code>page_size</code></td><td>integer</td><td><span class="req-no">no</span></td><td>Results per page.</td></tr>
+            <tr><td><code>contact_type</code></td><td>string</td><td><span class="req-no">no</span></td><td>Contact search only &mdash; e.g. <code>"NET_NEW"</code>.</td></tr>
+            <tr><td><code>account_type</code></td><td>string</td><td><span class="req-no">no</span></td><td>Account search only &mdash; e.g. <code>"NET_NEW"</code>.</td></tr>
+            <tr><td><code>filters</code></td><td>object</td><td><span class="req-no">no</span></td><td>Filters to apply, e.g. <code>{"company": ["slack.com"]}</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="v2-s-response"><span class="num">1.3</span>Response fields</h2>
+      <p class="h2sub">Free search returns a limited set of fields per record.</p>
+      <h3>Contacts</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:30%">Field</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Contact ID.</td></tr>
+            <tr><td><code>first_name</code>, <code>last_name</code></td><td>Contact's name.</td></tr>
+            <tr><td><code>job_title</code></td><td>Current job title.</td></tr>
+            <tr><td><code>linkedin_url</code></td><td>LinkedIn profile URL.</td></tr>
+            <tr><td><code>country</code></td><td>Contact's country.</td></tr>
+            <tr><td><code>contact_type</code></td><td>Contact type, e.g. <code>NET_NEW</code>.</td></tr>
+            <tr><td><code>account</code></td><td>Nested object for the contact's company: <code>id</code>, <code>name</code>, <code>domain</code>, <code>industry</code>, <code>employee_count</code>, <code>linkedin_url</code>, <code>country</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Accounts</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:30%">Field</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Account ID.</td></tr>
+            <tr><td><code>name</code></td><td>Company name.</td></tr>
+            <tr><td><code>industry</code></td><td>Industry.</td></tr>
+            <tr><td><code>employee_count</code></td><td>Employee count.</td></tr>
+            <tr><td><code>domain</code></td><td>Company domain.</td></tr>
+            <tr><td><code>linkedin_url</code></td><td>Company LinkedIn URL, where present.</td></tr>
+            <tr><td><code>country</code></td><td>Headquarters country.</td></tr>
+            <tr><td><code>account_type</code></td><td>Account type, e.g. <code>NET_NEW</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>Need emails, phones, or more firmographics?</b> Pass the contact's
+        <code>linkedin_url</code> or the account's <code>domain</code> to the <a href="#v2-enrich">Enrich API</a>.</div>
+
+      <h2 id="v2-s-examples"><span class="num">1.4</span>Examples</h2>
+      <h3 id="v2-s-ex-contact"><span class="num">1.4.1</span>Contact search</h3>
+      <p class="h2sub">Net-new contacts at <code>slack.com</code>:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;contact&quot;,
+  &quot;page&quot;: 1,
+  &quot;page_size&quot;: 10,
+  &quot;contact_type&quot;: &quot;NET_NEW&quot;,
+  &quot;filters&quot;: {
+    &quot;company&quot;: [
+      &quot;slack.com&quot;
+    ]
+  }
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "contact",
+  "page": 1,
+  "page_size": 10,
+  "contact_type": "NET_NEW",
+  "filters": {
+    "company": [
+      "slack.com"
+    ]
+  }
+}'</pre>
+      </div>
+
+      <h3 id="v2-s-ex-account"><span class="num">1.4.2</span>Account search</h3>
+      <p class="h2sub">Net-new accounts, first page:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;page&quot;: 1,
+  &quot;page_size&quot;: 10,
+  &quot;account_type&quot;: &quot;NET_NEW&quot;
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "account",
+  "page": 1,
+  "page_size": 10,
+  "account_type": "NET_NEW"
+}'</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="v2-enrich" data-ver="v2">
+    <div class="wrap">
+      <span class="section-tag">API 02 &middot; Enrich API (Paid)</span>
+      <h1 class="api-title">Enrich API</h1>
+      <p class="api-lead">Enrich <b>accounts</b> by domain or LinkedIn URL, and <b>contacts</b> by LinkedIn URL with
+        optional email and phone reveal. Every call deducts <a href="#v2-e-credits">credits</a>.</p>
+      <div class="endpoint-bar">
+        <div class="method">POST</div>
+        <div class="path"><span class="base">https://data.sprouts.ai/api/v2</span><span class="ep">/sproutsdata/enrich</span></div>
+      </div>
+      <div class="meta-grid"><span><b>Content-Type</b> &nbsp; application/json</span><span><b>Method</b> &nbsp;
+          POST</span><span><b>Auth</b> &nbsp; Header credentials</span></div>
+
+      <h2 id="v2-e-authentication"><span class="num">2.1</span>Authentication</h2>
+      <p class="h2sub">Every request must include these headers (same as v1):</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:26%">Header</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>X-API-SECRET</code></td><td>Your API secret.</td></tr>
+            <tr><td><code>X-Login-Email</code></td><td>The login email of the account making the request.</td></tr>
+            <tr><td><code>X-Customer-ID</code></td><td>Your customer ID.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="v2-e-account"><span class="num">2.2</span>Account enrich</h2>
+      <p class="h2sub">Set <code>request_type</code> to <code>"account"</code> and send either a list of
+        <code>domains</code> or a single <code>linkedin_url</code>.</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;domains&quot;: [&quot;google.com&quot;, &quot;testsigma.com&quot;]   // up to 10 per request
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "request_type": "account",
+  "domains": ["google.com", "testsigma.com"]   // up to 10 per request
+}</pre>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"account"</code>.</td></tr>
+            <tr><td><code>domains</code></td><td>string[]</td><td>one of</td><td>Company domains to enrich. Up to <b>10</b> per request.</td></tr>
+            <tr><td><code>linkedin_url</code></td><td>string</td><td>one of</td><td>A single company LinkedIn URL.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warn"><b>Send one or the other.</b> Use <code>domains</code> <i>or</i> <code>linkedin_url</code>,
+        not both. Bulk enrichment by LinkedIn URL isn't supported yet &mdash; send one company LinkedIn URL per
+        request.</div>
+
+      <h2 id="v2-e-contact"><span class="num">2.3</span>Contact enrich</h2>
+      <p class="h2sub">Set <code>request_type</code> to <code>"contact"</code> and pass the contact's LinkedIn URL.
+        Use the flags to reveal email and/or phone.</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> JSON</span>
+          <button class="copy-btn" data-code="{
+  &quot;request_type&quot;: &quot;contact&quot;,
+  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
+  &quot;enrich_email&quot;: true,
+  &quot;enrich_phone&quot;: true
+}" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>{
+  "request_type": "contact",
+  "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+  "enrich_email": true,
+  "enrich_phone": true
+}</pre>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"contact"</code>.</td></tr>
+            <tr><td><code>linkedin_url</code></td><td>string</td><td><span class="req-yes">yes</span></td><td>The contact's LinkedIn profile URL.</td></tr>
+            <tr><td><code>enrich_email</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's email.</td></tr>
+            <tr><td><code>enrich_phone</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's phone number.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2 id="v2-e-credits"><span class="num">2.4</span>Credits</h2>
+      <p class="h2sub">The Search API is free. Enrich calls deduct credits, listed under these item names on the
+        platform:</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:50%">Item name on platform</th><th>Credits</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Search Contact</td><td>1 credit</td></tr>
+            <tr><td>Search Account</td><td>1 credit</td></tr>
+            <tr><td>Phone Utility Enrichment</td><td>Varies by vendor</td></tr>
+            <tr><td>Email Utility Enrichment</td><td>Varies by vendor</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2 id="v2-e-examples"><span class="num">2.5</span>Examples</h2>
+      <h3 id="v2-e-ex-contact"><span class="num">2.5.1</span>Contact enrich (email + phone)</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata/enrich&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;contact&quot;,
+  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
+  &quot;enrich_phone&quot;: true,
+  &quot;enrich_email&quot;: true
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata/enrich' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "contact",
+  "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+  "enrich_phone": true,
+  "enrich_email": true
+}'</pre>
+      </div>
+
+      <h3 id="v2-e-ex-domains"><span class="num">2.5.2</span>Account enrich by domains (max 10)</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata/enrich&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;domains&quot;: [
+    &quot;google.com&quot;,
+    &quot;youtube.com&quot;,
+    &quot;facebook.com&quot;,
+    &quot;amazon.com&quot;,
+    &quot;wikipedia.org&quot;,
+    &quot;twitter.com&quot;,
+    &quot;instagram.com&quot;,
+    &quot;linkedin.com&quot;,
+    &quot;microsoft.com&quot;,
+    &quot;testsigma.com&quot;
+  ]
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata/enrich' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "account",
+  "domains": [
+    "google.com",
+    "youtube.com",
+    "facebook.com",
+    "amazon.com",
+    "wikipedia.org",
+    "twitter.com",
+    "instagram.com",
+    "linkedin.com",
+    "microsoft.com",
+    "testsigma.com"
+  ]
+}'</pre>
+      </div>
+
+      <h3 id="v2-e-ex-linkedin"><span class="num">2.5.3</span>Account enrich by LinkedIn URL (single account)</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata/enrich&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/company/aidriller&quot;
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata/enrich' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "account",
+  "linkedin_url": "https://www.linkedin.com/company/aidriller"
+}'</pre>
+      </div>
+
+    </div>
+  </section>
+
   </main>
 
   <footer class="site-foot">
@@ -2339,10 +2884,53 @@
       <div><img
           src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAACJCAYAAADqp6bxAAAACXBIWXMAAC4jAAAuIwF4pT92AAAGWmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuZWRhMmIzZiwgMjAyMS8xMS8xNC0xMjozMDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0RXZ0PSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VFdmVudCMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIzLjEgKFdpbmRvd3MpIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyMy0wOC0wMVQxODowMzozMCswNTozMCIgeG1wOk1vZGlmeURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHhtcDpNZXRhZGF0YURhdGU9IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzUxODlmNzctNDY4MS01ZjRlLTgyZmUtOGIyNGI2NjA0YmE3IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6NDcyMmExMjUtNjBiMC1kNTRkLWIxYTctMzM0NGI0ZThhZTM0IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6MjBiZTQ2YjQtNmMzYi03MTQxLWExMjItMTc1ZjUyZGU1NGE3Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoyMGJlNDZiNC02YzNiLTcxNDEtYTEyMi0xNzVmNTJkZTU0YTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMDFUMTg6MDM6MzArMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY29udmVydGVkIiBzdEV2dDpwYXJhbWV0ZXJzPSJmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDozNTE4OWY3Ny00NjgxLTVmNGUtODJmZS04YjI0YjY2MDRiYTciIHN0RXZ0OndoZW49IjIwMjMtMDgtMjNUMDk6MTc6MjQrMDU6MzAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMy4xIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4N3ks/AAAn+klEQVR4nO3de5gcZZ3o8W8zkk3ITFLckhBAinBJ1OdARUhY0V0qz9Hj5VHTkYtchMzwuAoCJxPx4Kq7ZrLurkcFMlHPgtd0kIuAmgbRRT3noaN7dEExFXbJjQQqS65ci8zMCWdyxjp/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"
           alt="Sprouts"></div>
-      <div>Sprouts API &middot; Endpoint Reference &middot; v1.0</div>
+      <div>Sprouts API &middot; Endpoint Reference &middot; <span data-ver="v1">v1.0</span><span data-ver="v2">v2.0</span></div>
       <div><a class="to-top" href="#top">Back to top &uarr;</a></div>
     </div>
   </footer>
+
+  <script>
+  /* ---------- API version tabs (v1 / v2) ---------- */
+  (function () {
+    const DEFAULT = 'v2';
+    const KEY = 'sprouts-api-version';
+    const body = document.body;
+    const valid = v => v === 'v1' || v === 'v2';
+    const apply = (v, opts) => {
+      body.dataset.version = v;
+      document.querySelectorAll('[data-set-version]').forEach(b =>
+        b.setAttribute('aria-pressed', b.dataset.setVersion === v ? 'true' : 'false'));
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+      if (opts && opts.user) {
+        const url = new URL(location.href);
+        url.searchParams.set('v', v.slice(1));
+        url.hash = '';
+        history.replaceState(null, '', url);
+        window.scrollTo({ top: 0, left: 0 });
+        if (window.__rerunSearch) window.__rerunSearch();
+      }
+    };
+
+    /* pick: ?v=1|2, then a #hash that lives in one version, then last choice, then default */
+    let v = null;
+    const q = new URLSearchParams(location.search).get('v');
+    if (q && valid('v' + q)) v = 'v' + q;
+    if (!v && location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      const holder = el && el.closest('[data-ver]');
+      if (holder) v = holder.dataset.ver;
+    }
+    if (!v) { try { const s = localStorage.getItem(KEY); if (valid(s)) v = s; } catch (e) {} }
+    apply(v || DEFAULT);
+    if (location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+    }
+
+    document.querySelectorAll('[data-set-version]').forEach(b =>
+      b.addEventListener('click', () => apply(b.dataset.setVersion, { user: true })));
+  })();
+  </script>
   <script>
   /* ---------- sidebar: burger, jump-to search, scroll-spy ---------- */
   (function () {
@@ -2477,14 +3065,15 @@
         subs.forEach(sg => sg.classList.toggle('empty', !sg.querySelector('li:not(.miss)')));
         groups.forEach(g => g.classList.toggle('empty',
           !g.querySelector('li:not(.miss):not(.sub-group)') && !g.querySelector('li.sub-group:not(.empty)')));
-        const hits = sbnav.querySelectorAll('li:not(.miss) > a').length;
+        const hits = sbnav.querySelectorAll(`.nav-group[data-ver="${document.body.dataset.version}"] li:not(.miss) > a`).length;
         if (none) none.classList.toggle('show', hits === 0);
       };
       search.addEventListener('input', run);
+      window.__rerunSearch = run;
       search.addEventListener('keydown', e => {
         if (e.key === 'Escape') { search.value = ''; run(); search.blur(); }
         if (e.key === 'Enter') {
-          const first = document.querySelector('.sbnav li:not(.miss) a');
+          const first = document.querySelector(`.sbnav .nav-group[data-ver="${document.body.dataset.version}"] li:not(.miss) a`);
           if (first) { first.click(); search.blur(); }
         }
       });
