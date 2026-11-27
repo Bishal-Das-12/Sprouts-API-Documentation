@@ -168,6 +168,16 @@ a { color: var(--brand-dark); }
   background: var(--brand-soft);
   border-color: var(--brand-border);
 }
+:root[data-theme="dark"] .nav .links a.here {
+  color: #03240F;
+  background: var(--accent-grad);
+  border-color: transparent;
+  box-shadow: 0 4px 14px -4px rgba(34, 215, 96, .5);
+}
+:root[data-theme="dark"] .sbnav li a.active {
+  background: rgba(34, 215, 96, .2);
+  color: #7CF0A8;
+}
 .burger { background: var(--surface) !important; border-color: var(--line) !important; color: var(--ink) !important; border-radius: 10px !important; }
 
 /* brand logo in dark mode: show the mark, render the wordmark as live text */
@@ -477,10 +487,28 @@ pre .c-url { color: #8CC8FF; }
 .legend { color: var(--muted); }
 
 /* ---------- VERSION SWITCH (api) ---------- */
-.ver-switch { background: var(--bg-soft) !important; border-color: var(--line) !important; }
-.ver-switch button { color: var(--muted) !important; }
-.ver-switch button[aria-pressed="true"] { background: var(--surface) !important; color: var(--brand-dark) !important; box-shadow: var(--shadow-md) !important; }
+/* one switch at a time: the sidebar one on desktop, the cover one when the sidebar is hidden */
+@media (min-width: 1025px) { .hero .ver-row .ver-switch { display: none !important; } }
+@media (max-width: 1024px) { .sb-head .ver-switch { display: none !important; } }
+
+.ver-switch {
+  background: var(--bg-soft) !important; border: 1px solid var(--line) !important;
+  padding: 3px !important; gap: 3px !important;
+}
+.ver-switch button {
+  color: var(--muted) !important; font-weight: 700 !important;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.ver-switch button:not([aria-pressed="true"]):hover { color: var(--ink) !important; background: var(--line-soft) !important; }
+.ver-switch button[aria-pressed="true"] {
+  background: var(--accent-grad) !important; color: #fff !important;
+  box-shadow: 0 4px 14px -4px rgba(16, 201, 78, .55), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+:root[data-theme="dark"] .ver-switch button[aria-pressed="true"] { color: #03240F !important; }
 .ver-switch .new { background: var(--accent-grad) !important; color: #fff !important; }
+.ver-switch button[aria-pressed="true"] .new { background: rgba(255, 255, 255, .92) !important; color: var(--brand-dark) !important; }
+:root[data-theme="dark"] .ver-switch button[aria-pressed="true"] .new { background: #03240F !important; color: #4ADE80 !important; }
+:root[data-theme="dark"] .ver-switch .new { color: #03240F !important; }
 
 /* ---------- TAXONOMY ---------- */
 .level-head { border-bottom: 2px solid transparent !important; border-image: var(--accent-grad) 1 !important; }
