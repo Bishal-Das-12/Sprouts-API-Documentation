@@ -291,24 +291,37 @@ h1 .accent { color:var(--brand-dark); }
           </div>
         </div>
 
-        <aside class="preview" aria-label="API preview">
+        <aside class="preview ep-carousel" aria-label="API endpoints by version" aria-roledescription="carousel">
           <div class="preview-head">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
+            <div class="ep-tabs" role="tablist" aria-label="API version">
+              <button type="button" role="tab" id="ep-tab-v2" aria-controls="ep-panel-v2" aria-selected="true">v2<span class="new">New</span></button>
+              <button type="button" role="tab" id="ep-tab-v1" aria-controls="ep-panel-v1" aria-selected="false" tabindex="-1">v1</button>
+            </div>
           </div>
-          <div class="preview-body">
-            <div class="endpoints">
-              <div class="endpoint">
-                <span class="method">POST</span>
-                <span class="path">https://ml.sprouts.ai/utility/sproutsdata</span>
+          <div class="ep-viewport">
+            <div class="ep-track">
+              <div class="ep-panel" role="tabpanel" id="ep-panel-v2" aria-labelledby="ep-tab-v2">
+                <div class="ep-meta"><span class="ep-ver">Version 2.0</span><span class="ep-host">https://data.sprouts.ai</span></div>
+                <div class="endpoints">
+              <a class="endpoint" href="/pages/api.html?v=2#v2-search"><span class="method">POST</span><span class="path"><span class="b">/api/v2</span><span class="e">/sproutsdata</span></span><span class="ep-badge free">Free</span><svg class="ep-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="endpoint" href="/pages/api.html?v=2#v2-enrich"><span class="method">POST</span><span class="path"><span class="b">/api/v2</span><span class="e">/sproutsdata/enrich</span></span><span class="ep-badge paid">Paid</span><svg class="ep-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="ep-cap">Free search across accounts &amp; contacts, plus credit-based enrichment by domain or LinkedIn URL.</p>
               </div>
-              <div class="endpoint">
-                <span class="method">POST</span>
-                <span class="path">https://ml.sprouts.ai/utility/enrich-contact-email</span>
+              <div class="ep-panel" role="tabpanel" id="ep-panel-v1" aria-labelledby="ep-tab-v1" aria-hidden="true">
+                <div class="ep-meta"><span class="ep-ver">Version 1.0</span><span class="ep-host">https://ml.sprouts.ai</span></div>
+                <div class="endpoints">
+              <a class="endpoint" href="/pages/api.html?v=1#data"><span class="method">POST</span><span class="path"><span class="b">/utility</span><span class="e">/sproutsdata</span></span><span class="ep-badge search">Search</span><svg class="ep-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="endpoint" href="/pages/api.html?v=1#enrich"><span class="method">POST</span><span class="path"><span class="b">/utility</span><span class="e">/enrich-contact-email</span></span><span class="ep-badge enrich">Enrich</span><svg class="ep-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="ep-cap">The original endpoints: filter-based search and work email &amp; phone reveal from a LinkedIn URL.</p>
               </div>
             </div>
           </div>
+          <div class="ep-progress" aria-hidden="true"><span></span></div>
         </aside>
       </section>
 
