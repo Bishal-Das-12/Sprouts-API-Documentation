@@ -1115,24 +1115,32 @@
       <button class="grp-label" type="button" aria-expanded="false" data-target="#top" data-search="getting started v2 overview conventions what's new changes from v1"><span class="gl">Getting started (v2)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
       <li><a href="#v2-overview" data-search="conventions v2 base url data.sprouts.ai headers">Conventions</a></li>
-      <li><a href="#v2-whats-new" data-search="what's new changes from v1 differences migration">What's new in v2</a></li>
+      <li><a href="#v2-whats-new" data-search="what's new changes from v1 differences migration ids">What's new in v2</a></li>
     </ul></div>
     <div class="nav-group" data-ver="v2">
       <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-search" data-search="api 1 free search api sproutsdata v2 accounts contacts"><span class="gn">1</span><span class="gl">Free Search API</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
-      <li><a href="#v2-s-authentication" data-search="authentication headers x-api-secret x-login-email x-customer-id 1.1"><span class="n">1.1</span>Authentication</a></li>
-      <li><a href="#v2-s-request-body" data-search="request body request_type page page_size contact_type account_type net_new filters 1.2"><span class="n">1.2</span>Request body</a></li>
-      <li><a href="#v2-s-response" data-search="response fields contact account limited first_name last_name job_title linkedin_url country 1.3"><span class="n">1.3</span>Response fields</a></li>
+      <li><a href="#v2-s-authentication" data-search="authentication headers x-api-secret x-login-email x-customer-id 400 401 1.1"><span class="n">1.1</span>Authentication</a></li>
+      <li><a href="#v2-s-request-body" data-search="request body request_type page page_size contact_type account_type net_new saved filters company 1.2"><span class="n">1.2</span>Request body</a></li>
+      <li><a href="#v2-s-response" data-search="response fields contact account id first_name last_name job_title country employee_count 1.3"><span class="n">1.3</span>Response fields</a></li>
       <li><a href="#v2-s-examples" data-search="examples curl contact search account search 1.4"><span class="n">1.4</span>Examples</a></li>
     </ul></div>
     <div class="nav-group" data-ver="v2">
-      <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-enrich" data-search="api 2 enrich api paid credits v2 account contact domains linkedin email phone"><span class="gn">2</span><span class="gl">Enrich API (Paid)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-enrich" data-search="api 2 enrich api paid credits v2 account contact ids domains linkedin email phone"><span class="gn">2</span><span class="gl">Enrich API (Paid)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <ul>
       <li><a href="#v2-e-authentication" data-search="authentication headers 2.1"><span class="n">2.1</span>Authentication</a></li>
-      <li><a href="#v2-e-account" data-search="account enrich domains linkedin_url bulk 10 2.2"><span class="n">2.2</span>Account enrich</a></li>
-      <li><a href="#v2-e-contact" data-search="contact enrich linkedin_url enrich_phone enrich_email 2.3"><span class="n">2.3</span>Contact enrich</a></li>
-      <li><a href="#v2-e-credits" data-search="credits credit deduction pricing search contact search account phone email utility enrichment vendor 2.4"><span class="n">2.4</span>Credits</a></li>
-      <li><a href="#v2-e-examples" data-search="examples curl contact enrich account enrich domains linkedin 2.5"><span class="n">2.5</span>Examples</a></li>
+      <li><a href="#v2-e-account" data-search="account enrich account_ids linkedin_urls domains bulk 2.2"><span class="n">2.2</span>Account enrich</a></li>
+      <li><a href="#v2-e-contact" data-search="contact enrich contact_ids linkedin_urls linkedin_url enrich_phone enrich_email 2.3"><span class="n">2.3</span>Contact enrich</a></li>
+      <li><a href="#v2-e-limits" data-search="limits maximum 10 per field 30 20 identifiers validation order empty array 400 422 2.4"><span class="n">2.4</span>Limits</a></li>
+      <li><a href="#v2-e-credits" data-search="credits credit deduction pricing search contact search account phone email utility enrichment vendor 2.5"><span class="n">2.5</span>Credits</a></li>
+      <li><a href="#v2-e-performance" data-search="response times latency performance speed ms combined 2.6"><span class="n">2.6</span>Response times</a></li>
+      <li><a href="#v2-e-examples" data-search="examples curl contact enrich account enrich ids domains linkedin 2.7"><span class="n">2.7</span>Examples</a></li>
+    </ul></div>
+    <div class="nav-group" data-ver="v2">
+      <button class="grp-label" type="button" aria-expanded="false" data-target="#v2-errors" data-search="api 3 errors status codes rate limits 400 401 422 429"><span class="gn">3</span><span class="gl">Errors &amp; rate limits</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <ul>
+      <li><a href="#v2-x-status" data-search="status codes errors 400 401 422 validation malformed json 3.1"><span class="n">3.1</span>Status codes</a></li>
+      <li><a href="#v2-x-rate" data-search="rate limit 60 requests per minute 429 too many requests retryafterseconds limitedby 3.2"><span class="n">3.2</span>Rate limits</a></li>
     </ul></div>
       <div class="sb-none">No section matches that term.</div>
     </nav>
@@ -1182,12 +1190,12 @@
         <div class="cover-card">
           <div class="cc-tag">API 01 &middot; Free</div>
           <div class="cc-name">Free Search API</div>
-          <div class="cc-desc">Search accounts and contacts. Returns a limited set of fields per record at no credit cost.</div>
+          <div class="cc-desc">Search accounts and contacts at no credit cost. Returns each record's ID and a limited set of fields.</div>
         </div>
         <div class="cover-card">
           <div class="cc-tag">API 02 &middot; Paid</div>
           <div class="cc-name">Enrich API</div>
-          <div class="cc-desc">Enrich accounts by domain or LinkedIn URL, and contacts by LinkedIn URL with email and phone.</div>
+          <div class="cc-desc">Enrich accounts and contacts by ID, LinkedIn URL or domain &mdash; and reveal email and phone.</div>
         </div>
       </div>
     </div>
@@ -2423,8 +2431,9 @@
       <div class="toc">
         <div class="toc-title">In this document</div>
         <ol>
-          <li>Free Search API <span class="sub">Search accounts &amp; contacts, limited fields</span></li>
-          <li>Enrich API (Paid) <span class="sub">Enrich accounts &amp; contacts, credit-based</span></li>
+          <li>Free Search API <span class="sub">Search accounts &amp; contacts, get their IDs</span></li>
+          <li>Enrich API (Paid) <span class="sub">Enrich by ID, LinkedIn URL or domain</span></li>
+          <li>Errors &amp; rate limits <span class="sub">Status codes and the 60 / minute limit</span></li>
         </ol>
       </div>
 
@@ -2437,14 +2446,18 @@
           </thead>
           <tbody>
             <tr><td>Base URL</td><td><code>https://ml.sprouts.ai/utility</code></td><td><code>https://data.sprouts.ai/api/v2</code></td></tr>
-            <tr><td>Search endpoint</td><td><code>/sproutsdata</code></td><td><code>/sproutsdata</code> &mdash; free, returns a limited set of fields</td></tr>
+            <tr><td>Search endpoint</td><td><code>/sproutsdata</code></td><td><code>/sproutsdata</code> &mdash; free, returns record IDs and a limited set of fields</td></tr>
             <tr><td>Enrich endpoint</td><td><code>/enrich-contact-email</code> &mdash; contacts only</td><td><code>/sproutsdata/enrich</code> &mdash; accounts and contacts, paid</td></tr>
-            <tr><td><code>request_type</code> values</td><td><code>"Account"</code> / <code>"Contact"</code></td><td><code>"account"</code> / <code>"contact"</code></td></tr>
+            <tr><td>Enrich input</td><td>One contact <code>linkedin_url</code></td><td>IDs from search, LinkedIn URLs or domains &mdash; up to 10 per field, in bulk</td></tr>
+            <tr><td><code>request_type</code> values</td><td><code>"Account"</code> / <code>"Contact"</code></td><td><code>"account"</code> / <code>"contact"</code> (case-insensitive)</td></tr>
             <tr><td>Billing</td><td>&mdash;</td><td>Search is free; each Enrich call deducts credits</td></tr>
           </tbody>
         </table>
       </div>
 
+      <div class="note"><b>Search, then enrich by ID.</b> Free Search no longer returns domains or LinkedIn URLs.
+        Each record carries an <code>id</code> &mdash; pass it to the Enrich API as <code>account_ids</code> or
+        <code>contact_ids</code> to get the full record.</div>
       <div class="note"><b>v1 is still documented.</b> Switch to the <b>v1</b> tab at the top of the sidebar for the
         v1 endpoints and the full filter reference.</div>
     </div>
@@ -2455,8 +2468,8 @@
       <span class="section-tag">API 01 &middot; Free Search API</span>
       <h1 class="api-title">Free Search API</h1>
       <p class="api-lead">Search Sprouts' database for <b>accounts</b> (companies) and <b>contacts</b> (people) at no
-        credit cost. One endpoint serves both &mdash; switch with <code>request_type</code>. Results carry a limited
-        set of fields; use the <a href="#v2-enrich">Enrich API</a> for the full record.</p>
+        credit cost. One endpoint serves both &mdash; switch with <code>request_type</code>. Each result carries its
+        Sprouts <code>id</code>; pass it to the <a href="#v2-enrich">Enrich API</a> for the full record.</p>
       <div class="endpoint-bar">
         <div class="method">POST</div>
         <div class="path"><span class="base">https://data.sprouts.ai/api/v2</span><span class="ep">/sproutsdata</span></div>
@@ -2478,18 +2491,21 @@
           </tbody>
         </table>
       </div>
+      <div class="note"><b>Auth failures.</b> A wrong or invalid API secret is rejected with
+        <span class="status s4">400</span> before the request reaches the API. Missing or empty credentials return <span class="status s4">401</span>.
+        See <a href="#v2-x-status">status codes</a>.</div>
 
       <h2 id="v2-s-request-body"><span class="num">1.2</span>Request body</h2>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
           <button class="copy-btn" data-code="{
-  &quot;request_type&quot;: &quot;contact&quot;,   // &quot;contact&quot; or &quot;account&quot;
-  &quot;page&quot;: 1,
-  &quot;page_size&quot;: 10,
+  &quot;request_type&quot;: &quot;contact&quot;,   // &quot;contact&quot; or &quot;account&quot; (case-insensitive)
+  &quot;page&quot;: 1,                   // optional, &gt;= 1
+  &quot;page_size&quot;: 10,             // optional, &gt;= 1
   &quot;contact_type&quot;: &quot;NET_NEW&quot;,   // contact search
   &quot;filters&quot;: {
-    &quot;company&quot;: [&quot;slack.com&quot;]
+    &quot;company&quot;: [&quot;slack.com&quot;]   // contact search: company domains
   }
 }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -2497,12 +2513,12 @@
             </svg> Copy</button>
         </div>
         <pre>{
-  "request_type": "contact",   // "contact" or "account"
-  "page": 1,
-  "page_size": 10,
+  "request_type": "contact",   // "contact" or "account" (case-insensitive)
+  "page": 1,                   // optional, &gt;= 1
+  "page_size": 10,             // optional, &gt;= 1
   "contact_type": "NET_NEW",   // contact search
   "filters": {
-    "company": ["slack.com"]
+    "company": ["slack.com"]   // contact search: company domains
   }
 }</pre>
       </div>
@@ -2513,57 +2529,59 @@
             <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"contact"</code> or <code>"account"</code>.</td></tr>
-            <tr><td><code>page</code></td><td>integer</td><td><span class="req-no">no</span></td><td>1-indexed page number.</td></tr>
-            <tr><td><code>page_size</code></td><td>integer</td><td><span class="req-no">no</span></td><td>Results per page.</td></tr>
+            <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"contact"</code> or <code>"account"</code>. Case-insensitive. Any other value returns <span class="status s4">422</span> listing the allowed values.</td></tr>
+            <tr><td><code>page</code></td><td>integer</td><td><span class="req-no">no</span></td><td>1-indexed page number. Must be &ge; 1. A default is used if omitted. Also accepts a numeric string such as <code>"1"</code>.</td></tr>
+            <tr><td><code>page_size</code></td><td>integer</td><td><span class="req-no">no</span></td><td>Results per page. Must be &ge; 1. A default is used if omitted.</td></tr>
             <tr><td><code>contact_type</code></td><td>string</td><td><span class="req-no">no</span></td><td>Contact search only &mdash; e.g. <code>"NET_NEW"</code>.</td></tr>
             <tr><td><code>account_type</code></td><td>string</td><td><span class="req-no">no</span></td><td>Account search only &mdash; e.g. <code>"NET_NEW"</code>.</td></tr>
-            <tr><td><code>filters</code></td><td>object</td><td><span class="req-no">no</span></td><td>Filters to apply, e.g. <code>{"company": ["slack.com"]}</code>.</td></tr>
+            <tr><td><code>filters</code></td><td>object</td><td><span class="req-no">no</span></td><td>Filters to apply. For contact search, <code>company</code> takes an array of company domains, e.g. <code>{"company": ["slack.com"]}</code>.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <div class="warn"><b>Out-of-range paging.</b> <code>page</code> or <code>page_size</code> below 1 (for example
+        <code>0</code> or <code>-1</code>) returns <span class="status s4">422</span> with <i>Input should be greater than or equal to 1</i>.</div>
 
       <h2 id="v2-s-response"><span class="num">1.3</span>Response fields</h2>
-      <p class="h2sub">Free search returns a limited set of fields per record.</p>
-      <h3>Contacts</h3>
+      <p class="h2sub">Free search returns each record's ID plus a limited set of fields. Domains and LinkedIn URLs
+        are not included &mdash; get those from the <a href="#v2-enrich">Enrich API</a>.</p>
+      <h3>Accounts <span class="pill">request_type: account</span></h3>
       <div class="table-scroll">
         <table>
           <thead>
             <tr><th style="width:30%">Field</th><th>Description</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>id</code></td><td>Contact ID.</td></tr>
-            <tr><td><code>first_name</code>, <code>last_name</code></td><td>Contact's name.</td></tr>
-            <tr><td><code>job_title</code></td><td>Current job title.</td></tr>
-            <tr><td><code>linkedin_url</code></td><td>LinkedIn profile URL.</td></tr>
-            <tr><td><code>country</code></td><td>Contact's country.</td></tr>
-            <tr><td><code>contact_type</code></td><td>Contact type, e.g. <code>NET_NEW</code>.</td></tr>
-            <tr><td><code>account</code></td><td>Nested object for the contact's company: <code>id</code>, <code>name</code>, <code>domain</code>, <code>industry</code>, <code>employee_count</code>, <code>linkedin_url</code>, <code>country</code>.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Accounts</h3>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th style="width:30%">Field</th><th>Description</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>id</code></td><td>Account ID.</td></tr>
+            <tr><td><code>id</code></td><td>Account ID. Pass it to Enrich as <code>account_ids</code>.</td></tr>
             <tr><td><code>name</code></td><td>Company name.</td></tr>
             <tr><td><code>industry</code></td><td>Industry.</td></tr>
             <tr><td><code>employee_count</code></td><td>Employee count.</td></tr>
-            <tr><td><code>domain</code></td><td>Company domain.</td></tr>
-            <tr><td><code>linkedin_url</code></td><td>Company LinkedIn URL, where present.</td></tr>
             <tr><td><code>country</code></td><td>Headquarters country.</td></tr>
-            <tr><td><code>account_type</code></td><td>Account type, e.g. <code>NET_NEW</code>.</td></tr>
+            <tr><td><code>account_type</code></td><td><code>SAVED</code> or <code>NET_NEW</code>.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="note"><b>Need emails, phones, or more firmographics?</b> Pass the contact's
-        <code>linkedin_url</code> or the account's <code>domain</code> to the <a href="#v2-enrich">Enrich API</a>.</div>
+      <h3>Contacts <span class="pill">request_type: contact</span></h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:30%">Field</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Contact ID. Pass it to Enrich as <code>contact_ids</code>.</td></tr>
+            <tr><td><code>first_name</code>, <code>last_name</code></td><td>Contact's name.</td></tr>
+            <tr><td><code>job_title</code></td><td>Current job title.</td></tr>
+            <tr><td><code>country</code></td><td>Contact's country.</td></tr>
+            <tr><td><code>contact_type</code></td><td><code>SAVED</code> or <code>NET_NEW</code>.</td></tr>
+            <tr><td><code>account</code></td><td>Nested object for the contact's company: <code>id</code>, <code>name</code>, <code>industry</code>, <code>employee_count</code>, <code>country</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>Need emails, phones, domains or LinkedIn URLs?</b> Pass the record's <code>id</code> to the
+        <a href="#v2-enrich">Enrich API</a> &mdash; as <code>account_ids</code> for accounts or
+        <code>contact_ids</code> for contacts.</div>
 
       <h2 id="v2-s-examples"><span class="num">1.4</span>Examples</h2>
       <h3 id="v2-s-ex-contact"><span class="num">1.4.1</span>Contact search</h3>
@@ -2649,8 +2667,9 @@
     <div class="wrap">
       <span class="section-tag">API 02 &middot; Enrich API (Paid)</span>
       <h1 class="api-title">Enrich API</h1>
-      <p class="api-lead">Enrich <b>accounts</b> by domain or LinkedIn URL, and <b>contacts</b> by LinkedIn URL with
-        optional email and phone reveal. Every call deducts <a href="#v2-e-credits">credits</a>.</p>
+      <p class="api-lead">Get the full record for <b>accounts</b> and <b>contacts</b> &mdash; by the <code>id</code>
+        from Free Search, by LinkedIn URL, or (for accounts) by domain &mdash; and reveal a contact's email and phone.
+        Every call deducts <a href="#v2-e-credits">credits</a>.</p>
       <div class="endpoint-bar">
         <div class="method">POST</div>
         <div class="path"><span class="base">https://data.sprouts.ai/api/v2</span><span class="ep">/sproutsdata/enrich</span></div>
@@ -2672,16 +2691,22 @@
           </tbody>
         </table>
       </div>
+      <div class="note"><b>Auth failures.</b> A wrong or invalid API secret is rejected with
+        <span class="status s4">400</span> before the request reaches the API. Missing or empty credentials return <span class="status s4">401</span>.
+        See <a href="#v2-x-status">status codes</a>.</div>
 
       <h2 id="v2-e-account"><span class="num">2.2</span>Account enrich</h2>
-      <p class="h2sub">Set <code>request_type</code> to <code>"account"</code> and send either a list of
-        <code>domains</code> or a single <code>linkedin_url</code>.</p>
+      <p class="h2sub">Set <code>request_type</code> to <code>"account"</code> and send any combination of
+        <code>account_ids</code>, <code>linkedin_urls</code> and <code>domains</code> &mdash; at least one, up to 10
+        items in each.</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
           <button class="copy-btn" data-code="{
   &quot;request_type&quot;: &quot;account&quot;,
-  &quot;domains&quot;: [&quot;google.com&quot;, &quot;testsigma.com&quot;]   // up to 10 per request
+  &quot;account_ids&quot;: [&quot;&lt;ACCOUNT_ID_1&gt;&quot;, &quot;&lt;ACCOUNT_ID_2&gt;&quot;],             // from Free Search
+  &quot;linkedin_urls&quot;: [&quot;https://www.linkedin.com/company/aidriller&quot;],
+  &quot;domains&quot;: [&quot;google.com&quot;, &quot;testsigma.com&quot;]
 }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2689,7 +2714,9 @@
         </div>
         <pre>{
   "request_type": "account",
-  "domains": ["google.com", "testsigma.com"]   // up to 10 per request
+  "account_ids": ["&lt;ACCOUNT_ID_1&gt;", "&lt;ACCOUNT_ID_2&gt;"],             // from Free Search
+  "linkedin_urls": ["https://www.linkedin.com/company/aidriller"],
+  "domains": ["google.com", "testsigma.com"]
 }</pre>
       </div>
 
@@ -2700,27 +2727,27 @@
           </thead>
           <tbody>
             <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"account"</code>.</td></tr>
-            <tr><td><code>domains</code></td><td>string[]</td><td>one of</td><td>Company domains to enrich. Up to <b>10</b> per request.</td></tr>
-            <tr><td><code>linkedin_url</code></td><td>string</td><td>one of</td><td>A single company LinkedIn URL.</td></tr>
+            <tr><td><code>account_ids</code></td><td>string[]</td><td>at least one</td><td>Account IDs returned by Free Search. 1&ndash;10 items.</td></tr>
+            <tr><td><code>linkedin_urls</code></td><td>string[]</td><td>at least one</td><td>Company LinkedIn URLs. 1&ndash;10 items.</td></tr>
+            <tr><td><code>domains</code></td><td>string[]</td><td>at least one</td><td>Company domains. 1&ndash;10 items.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="warn"><b>Send one or the other.</b> Use <code>domains</code> <i>or</i> <code>linkedin_url</code>,
-        not both. Bulk enrichment by LinkedIn URL isn't supported yet &mdash; send one company LinkedIn URL per
-        request.</div>
+      <div class="note"><b>Combine fields in one call.</b> Up to 30 accounts per request (10 + 10 + 10). One combined
+        call is much faster than separate calls &mdash; see <a href="#v2-e-performance">response times</a>.</div>
 
       <h2 id="v2-e-contact"><span class="num">2.3</span>Contact enrich</h2>
-      <p class="h2sub">Set <code>request_type</code> to <code>"contact"</code> and pass the contact's LinkedIn URL.
-        Use the flags to reveal email and/or phone.</p>
+      <p class="h2sub">Set <code>request_type</code> to <code>"contact"</code>. Enrich in bulk with
+        <code>contact_ids</code> and/or <code>linkedin_urls</code>, or reveal one contact's email and phone with a
+        single <code>linkedin_url</code>.</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> JSON</span>
           <button class="copy-btn" data-code="{
   &quot;request_type&quot;: &quot;contact&quot;,
-  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
-  &quot;enrich_email&quot;: true,
-  &quot;enrich_phone&quot;: true
+  &quot;contact_ids&quot;: [&quot;&lt;CONTACT_ID_1&gt;&quot;, &quot;&lt;CONTACT_ID_2&gt;&quot;],              // from Free Search
+  &quot;linkedin_urls&quot;: [&quot;https://www.linkedin.com/in/janedoe/&quot;]
 }" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2728,9 +2755,8 @@
         </div>
         <pre>{
   "request_type": "contact",
-  "linkedin_url": "https://www.linkedin.com/in/janedoe/",
-  "enrich_email": true,
-  "enrich_phone": true
+  "contact_ids": ["&lt;CONTACT_ID_1&gt;", "&lt;CONTACT_ID_2&gt;"],              // from Free Search
+  "linkedin_urls": ["https://www.linkedin.com/in/janedoe/"]
 }</pre>
       </div>
 
@@ -2741,15 +2767,46 @@
           </thead>
           <tbody>
             <tr><td><code>request_type</code></td><td>string</td><td><span class="req-yes">yes</span></td><td><code>"contact"</code>.</td></tr>
-            <tr><td><code>linkedin_url</code></td><td>string</td><td><span class="req-yes">yes</span></td><td>The contact's LinkedIn profile URL.</td></tr>
-            <tr><td><code>enrich_email</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's email.</td></tr>
-            <tr><td><code>enrich_phone</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's phone number.</td></tr>
+            <tr><td><code>contact_ids</code></td><td>string[]</td><td>at least one</td><td>Contact IDs returned by Free Search. 1&ndash;10 items.</td></tr>
+            <tr><td><code>linkedin_urls</code></td><td>string[]</td><td>at least one</td><td>Contact LinkedIn profile URLs. 1&ndash;10 items. Can't be combined with <code>enrich_email</code> / <code>enrich_phone</code>.</td></tr>
+            <tr><td><code>linkedin_url</code></td><td>string</td><td>at least one</td><td>A single contact LinkedIn URL. <b>Required</b> to use <code>enrich_email</code> or <code>enrich_phone</code>.</td></tr>
+            <tr><td><code>enrich_email</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's email. Needs <code>linkedin_url</code>.</td></tr>
+            <tr><td><code>enrich_phone</code></td><td>boolean</td><td><span class="req-no">no</span></td><td>Set <code>true</code> to reveal the contact's phone number. Needs <code>linkedin_url</code>. Adds about 3&ndash;5 seconds for the phone lookup.</td></tr>
           </tbody>
         </table>
       </div>
 
+      <div class="warn"><b>Email &amp; phone need a single <code>linkedin_url</code>.</b> Sending
+        <code>linkedin_urls</code> (the array) together with <code>enrich_email</code> or <code>enrich_phone</code>
+        returns <span class="status s4">422</span>. To reveal email or phone for a contact you found in Free Search, enrich it by
+        <code>contact_ids</code> first to get its LinkedIn URL.</div>
 
-      <h2 id="v2-e-credits"><span class="num">2.4</span>Credits</h2>
+      <h2 id="v2-e-limits"><span class="num">2.4</span>Limits</h2>
+      <p class="h2sub">Each field is limited on its own, up to 10 items.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Request</th><th>Fields</th><th>Max per field</th><th>Max per request</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Account enrich</td><td><code>account_ids</code>, <code>linkedin_urls</code>, <code>domains</code></td><td>10</td><td>30</td></tr>
+            <tr><td>Contact enrich</td><td><code>contact_ids</code>, <code>linkedin_urls</code></td><td>10</td><td>20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="clean">
+        <li><b>11 or more items in any field</b> returns <span class="status s4">400</span> before anything is processed &mdash; even if the
+          other fields are within the limit. The message states the limit, e.g. <i>Too many account_ids provided. You
+          can pass a maximum of 10 at a time.</i></li>
+        <li><b>Several fields over the limit</b>: the error names the first one, checked in this order &mdash;
+          accounts: <code>account_ids</code> &rarr; <code>linkedin_urls</code> &rarr; <code>domains</code>;
+          contacts: <code>contact_ids</code> &rarr; <code>linkedin_urls</code>.</li>
+        <li><b>An empty array</b> (<code>[]</code>) in any field returns <span class="status s4">422</span> &mdash; <i>List should have at least 1
+          item</i>. Leave the field out instead.</li>
+      </ul>
+
+      <h2 id="v2-e-credits"><span class="num">2.5</span>Credits</h2>
       <p class="h2sub">The Search API is free. Enrich calls deduct credits, listed under these item names on the
         platform:</p>
       <div class="table-scroll">
@@ -2767,8 +2824,31 @@
       </div>
 
 
-      <h2 id="v2-e-examples"><span class="num">2.5</span>Examples</h2>
-      <h3 id="v2-e-ex-contact"><span class="num">2.5.1</span>Contact enrich (email + phone)</h3>
+      <h2 id="v2-e-performance"><span class="num">2.6</span>Response times</h2>
+      <p class="h2sub">Measured on real data with 10 identifiers per field. Your times will vary.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:46%">Request</th><th>Identifiers</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Account &middot; <code>account_ids</code></td><td>10</td><td>~3.7 s</td></tr>
+            <tr><td>Account &middot; <code>linkedin_urls</code></td><td>10</td><td>~4.3 s</td></tr>
+            <tr><td>Account &middot; <code>domains</code></td><td>10</td><td>~3.4 s</td></tr>
+            <tr><td>Account &middot; all three combined</td><td>30</td><td>~5.3 s</td></tr>
+            <tr><td>Contact &middot; <code>contact_ids</code></td><td>10</td><td>~2.2 s</td></tr>
+            <tr><td>Contact &middot; <code>linkedin_urls</code></td><td>10</td><td>~2.4 s</td></tr>
+            <tr><td>Contact &middot; both combined</td><td>20</td><td>~2.9 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>Batch where you can.</b> 30 account identifiers in one combined call take about 5.3 s,
+        against about 11 s as three separate calls. <code>enrich_phone</code> adds about 3&ndash;5 s per request.</div>
+
+      <h2 id="v2-e-examples"><span class="num">2.7</span>Examples</h2>
+      <h3 id="v2-e-ex-account-ids"><span class="num">2.7.1</span>Account enrich by ID</h3>
+      <p class="h2sub">Use the <code>id</code> values from an account search:</p>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2778,10 +2858,11 @@
 --header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
 --header &#x27;Content-Type: application/json&#x27; \
 --data &#x27;{
-  &quot;request_type&quot;: &quot;contact&quot;,
-  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
-  &quot;enrich_phone&quot;: true,
-  &quot;enrich_email&quot;: true
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;account_ids&quot;: [
+    &quot;&lt;ACCOUNT_ID_1&gt;&quot;,
+    &quot;&lt;ACCOUNT_ID_2&gt;&quot;
+  ]
 }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2793,14 +2874,47 @@
 --header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
 --header 'Content-Type: application/json' \
 --data '{
-  "request_type": "contact",
-  "linkedin_url": "https://www.linkedin.com/in/janedoe/",
-  "enrich_phone": true,
-  "enrich_email": true
+  "request_type": "account",
+  "account_ids": [
+    "&lt;ACCOUNT_ID_1&gt;",
+    "&lt;ACCOUNT_ID_2&gt;"
+  ]
 }'</pre>
       </div>
 
-      <h3 id="v2-e-ex-domains"><span class="num">2.5.2</span>Account enrich by domains (max 10)</h3>
+      <h3 id="v2-e-ex-account-combined"><span class="num">2.7.2</span>Account enrich &mdash; IDs, LinkedIn URLs and domains together</h3>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata/enrich&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;account&quot;,
+  &quot;account_ids&quot;: [&quot;&lt;ACCOUNT_ID_1&gt;&quot;],
+  &quot;linkedin_urls&quot;: [&quot;https://www.linkedin.com/company/aidriller&quot;],
+  &quot;domains&quot;: [&quot;google.com&quot;, &quot;testsigma.com&quot;]
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata/enrich' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "account",
+  "account_ids": ["&lt;ACCOUNT_ID_1&gt;"],
+  "linkedin_urls": ["https://www.linkedin.com/company/aidriller"],
+  "domains": ["google.com", "testsigma.com"]
+}'</pre>
+      </div>
+
+      <h3 id="v2-e-ex-domains"><span class="num">2.7.3</span>Account enrich by domains (max 10)</h3>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2850,7 +2964,7 @@
 }'</pre>
       </div>
 
-      <h3 id="v2-e-ex-linkedin"><span class="num">2.5.3</span>Account enrich by LinkedIn URL (single account)</h3>
+      <h3 id="v2-e-ex-contact-ids"><span class="num">2.7.4</span>Contact enrich by ID and LinkedIn URL</h3>
       <div class="code-wrap">
         <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
                 class="y"></span><span class="g"></span></span> cURL</span>
@@ -2860,8 +2974,9 @@
 --header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
 --header &#x27;Content-Type: application/json&#x27; \
 --data &#x27;{
-  &quot;request_type&quot;: &quot;account&quot;,
-  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/company/aidriller&quot;
+  &quot;request_type&quot;: &quot;contact&quot;,
+  &quot;contact_ids&quot;: [&quot;&lt;CONTACT_ID_1&gt;&quot;, &quot;&lt;CONTACT_ID_2&gt;&quot;],
+  &quot;linkedin_urls&quot;: [&quot;https://www.linkedin.com/in/janedoe/&quot;]
 }&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2873,11 +2988,88 @@
 --header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
 --header 'Content-Type: application/json' \
 --data '{
-  "request_type": "account",
-  "linkedin_url": "https://www.linkedin.com/company/aidriller"
+  "request_type": "contact",
+  "contact_ids": ["&lt;CONTACT_ID_1&gt;", "&lt;CONTACT_ID_2&gt;"],
+  "linkedin_urls": ["https://www.linkedin.com/in/janedoe/"]
 }'</pre>
       </div>
 
+      <h3 id="v2-e-ex-contact"><span class="num">2.7.5</span>Contact email + phone</h3>
+      <p class="h2sub">Email and phone reveal take a single <code>linkedin_url</code>:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span class="ch-left"><span class="dots"><span class="r"></span><span
+                class="y"></span><span class="g"></span></span> cURL</span>
+          <button class="copy-btn" data-code="curl --location &#x27;https://data.sprouts.ai/api/v2/sproutsdata/enrich&#x27; \
+--header &#x27;X-API-SECRET: &lt;YOUR_API_SECRET&gt;&#x27; \
+--header &#x27;X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;&#x27; \
+--header &#x27;X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--data &#x27;{
+  &quot;request_type&quot;: &quot;contact&quot;,
+  &quot;linkedin_url&quot;: &quot;https://www.linkedin.com/in/janedoe/&quot;,
+  &quot;enrich_email&quot;: true,
+  &quot;enrich_phone&quot;: true
+}&#x27;" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg> Copy</button>
+        </div>
+        <pre>curl --location 'https://data.sprouts.ai/api/v2/sproutsdata/enrich' \
+--header 'X-API-SECRET: &lt;YOUR_API_SECRET&gt;' \
+--header 'X-Login-Email: &lt;YOUR_LOGIN_EMAIL&gt;' \
+--header 'X-Customer-ID: &lt;YOUR_CUSTOMER_ID&gt;' \
+--header 'Content-Type: application/json' \
+--data '{
+  "request_type": "contact",
+  "linkedin_url": "https://www.linkedin.com/in/janedoe/",
+  "enrich_email": true,
+  "enrich_phone": true
+}'</pre>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="v2-errors" data-ver="v2">
+    <div class="wrap">
+      <span class="section-tag">API 03 &middot; Errors &amp; rate limits</span>
+      <h1 class="api-title">Errors &amp; rate limits</h1>
+      <p class="api-lead">How the v2 APIs report problems, and how many requests you can send.</p>
+
+      <h2 id="v2-x-status"><span class="num">3.1</span>Status codes</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:16%">Status</th><th>When it happens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="status s2">200</span></td><td>Success.</td></tr>
+            <tr><td><span class="status s4">400</span></td><td>Wrong or invalid API secret (rejected before the request reaches the API). Also: more than 10 items in any Enrich field &mdash; the message gives the exact limit.</td></tr>
+            <tr><td><span class="status s4">401</span></td><td>Missing or empty credentials.</td></tr>
+            <tr><td><span class="status s4">422</span></td><td>Request validation failed: a missing required field (with field-level error paths), an invalid <code>request_type</code> (the allowed values are listed), malformed JSON, <code>page</code> / <code>page_size</code> below 1, an empty array in an Enrich field, or <code>linkedin_urls</code> combined with <code>enrich_email</code> / <code>enrich_phone</code>.</td></tr>
+            <tr><td><span class="status s4">429</span></td><td>Rate limit exceeded &mdash; see <a href="#v2-x-rate">rate limits</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <h2 id="v2-x-rate"><span class="num">3.2</span>Rate limits</h2>
+      <p class="h2sub">The v2 APIs allow <b>60 requests per minute</b>. Requests over the limit return
+        <span class="status s4">429</span> <i>Too Many Requests</i>.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th style="width:36%">Field in the 429 response</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>limitedBy</code></td><td>Which window was exceeded, e.g. <code>"MINUTE"</code>.</td></tr>
+            <tr><td><code>retryAfterSeconds</code></td><td>How long to wait before retrying, e.g. <code>59</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note"><b>Back off and retry.</b> When you get a <span class="status s4">429</span>, wait <code>retryAfterSeconds</code> before
+        sending more requests. Spread bulk jobs out rather than firing them all at once.</div>
     </div>
   </section>
 
